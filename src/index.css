@@ -1,0 +1,14 @@
+﻿@import "tailwindcss";
+
+/* Thème personnalisé : couleurs et typo festives */
+@theme {
+  --color-santa-red: #c8102e;
+  --color-pine: #0b3d2e;
+  --color-snow: #f8f5ef;
+  --color-gold: #e3b448;
+  --font-display: "Georgia", serif;
+}
+
+body {
+  @apply bg-pine text-snow antialiased;
+}
