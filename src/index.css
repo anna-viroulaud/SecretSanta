@@ -1,14 +1,68 @@
 ﻿@import "tailwindcss";
 
-/* Thème personnalisé : couleurs et typo festives */
+/*
+ * Direction artistique « carte postale vintage » :
+ * vert sapin + losanges, nœud rose poudré, papier crème, enveloppe rose
+ * fermée par un cachet de cire bordeaux.
+ */
 @theme {
-  --color-santa-red: #c8102e;
-  --color-pine: #0b3d2e;
-  --color-snow: #f8f5ef;
-  --color-gold: #e3b448;
-  --font-display: "Georgia", serif;
+  --color-forest: #2d3d2e;      /* fond vert sapin */
+  --color-forest-light: #3a4d3b;/* losanges */
+  --color-sage: #557352;        /* vert sauge (accents, typo cartes) */
+  --color-bow: #f7cfd8;         /* rose du nœud */
+  --color-blush: #f1dcd9;       /* fond rose pâle (écran tirage) */
+  --color-envelope: #e8919e;    /* enveloppe */
+  --color-envelope-dark: #d97786;
+  --color-paper: #f4efe4;       /* papier crème */
+  --color-paper-dark: #e9e1d0;
+  --color-burgundy: #7b1e2b;    /* texte principal sur papier */
+  --color-wax: #9d1c25;         /* cachet de cire, boutons */
+  --color-ink: #3b1015;         /* texte très foncé */
+
+  --font-display: "Bodoni Moda", Georgia, serif;
+  --font-script: "Pinyon Script", cursive;
+  --font-hand: "Homemade Apple", cursive;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
 }
 
 body {
-  @apply bg-pine text-snow antialiased;
+  @apply bg-forest font-sans text-burgundy antialiased;
+}
+
+/*
+ * Fond vert à losanges, très discret : losanges à peine plus clairs que
+ * le fond + dégradé sombre au centre pour garder le texte lisible.
+ */
+.bg-argyle {
+  background-color: var(--color-forest);
+  background-image:
+    radial-gradient(ellipse at center, rgb(45 61 46 / 0.85) 0%, rgb(45 61 46 / 0.35) 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='220'%3E%3Cpath d='M80 0 160 110 80 220 0 110Z' fill='%23324433'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 160px 220px;
+  background-attachment: fixed;
+}
+
+/* Papier crème uni (la texture rendait le texte difficile à lire) */
+.bg-paper-texture {
+  background-color: var(--color-paper);
+}
+
+/* Rayures de carte postale (bordure) */
+.stripes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-wax) 0 10px,
+    var(--color-paper) 10px 20px
+  );
+}
+
+/* Bord dentelé façon timbre */
+.stamp-edge {
+  mask: radial-gradient(circle 5px at 5px 5px, transparent 98%, #000) -5px -5px / 14px 14px;
 }
