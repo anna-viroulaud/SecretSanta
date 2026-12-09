@@ -38,7 +38,7 @@ export default function Setup({ participants, setParticipants, onDraw, onBack })
       {/* Colonne gauche : intro + conseil */}
       <section className="lg:sticky lg:top-28 lg:self-start">
         <BackLink onClick={onBack}>Retour à l’accueil</BackLink>
-        <p className="pt-5 text-xs font-bold tracking-[0.2em] text-bow/80 uppercase">Étape 01 · La liste</p>
+        <p className="pt-6 font-script text-3xl leading-none text-bow">Chapitre I</p>
         <h1 className="pt-3 font-display text-[clamp(38px,8vw,64px)] leading-[0.95] font-medium text-paper uppercase">
           Qui est
           <br />

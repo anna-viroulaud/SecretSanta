@@ -62,7 +62,24 @@ body {
   );
 }
 
-/* Bord dentelé façon timbre */
+/* Rayures verticales bordeaux (carte « Happy New Year ») */
+.stripes-v {
+  background: repeating-linear-gradient(90deg, var(--color-wax) 0 8px, #b8414a 8px 16px);
+}
+
+/* Losanges vert sauge (carte « Merry Christmas ») */
+.argyle-sage {
+  background-color: #6f8c6b;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='36'%3E%3Cpath d='M14 0 28 18 14 36 0 18Z' fill='%23a9c2a4'/%3E%3C/svg%3E");
+  background-size: 28px 36px;
+}
+
+/*
+ * Bord dentelé façon timbre : des petits trous dessinés dans le padding.
+ * L'enfant direct porte son propre fond, donc le centre reste plein et lisible.
+ */
 .stamp-edge {
-  mask: radial-gradient(circle 5px at 5px 5px, transparent 98%, #000) -5px -5px / 14px 14px;
+  padding: 4px;
+  background: radial-gradient(circle at 4px 4px, transparent 2.2px, var(--color-paper) 2.6px) -4px -4px / 8px 8px;
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.25));
 }

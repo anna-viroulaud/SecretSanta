@@ -26,7 +26,7 @@ export default function Draw({ pairs, revealed, setRevealed, onRestart, onRedraw
     <main className="mx-auto max-w-6xl px-4 py-8 md:px-8 md:py-12">
       <BackLink onClick={onRestart}>Modifier la liste</BackLink>
       <section className="mx-auto max-w-2xl pt-4 text-center">
-        <p className="text-xs font-bold tracking-[0.2em] text-bow/80 uppercase">Étape 02 · Le grand moment</p>
+        <p className="font-script text-3xl leading-none text-bow">Chapitre II</p>
         <h1 className="pt-3 font-display text-[clamp(36px,8vw,64px)] leading-[0.95] font-medium text-paper uppercase">
           À chacun
           <br />
