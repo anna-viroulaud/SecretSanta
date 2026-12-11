@@ -4,16 +4,19 @@ import Button from './ui/Button'
 const HOW_TO = [
   {
     numeral: 'I',
+    rotate: -2,
     title: 'On écrit les noms',
     text: 'Ajoutez chaque participant sur la liste. Trois lutins minimum, pas de doublon.',
   },
   {
     numeral: 'II',
+    rotate: 1.5,
     title: 'On scelle les lettres',
     text: 'Le tirage se fait en un geste. Personne ne peut tomber sur son propre nom.',
   },
   {
     numeral: 'III',
+    rotate: -1,
     title: 'On passe le téléphone',
     text: 'Chacun brise son cachet en secret, lit le prénom, puis referme avant de passer.',
   },
@@ -29,7 +32,7 @@ export default function HowTo({ onStart }) {
         className="text-center"
       >
         <p className="font-script text-4xl leading-none text-bow md:text-5xl">Mode d’emploi</p>
-        <h2 className="pt-1 font-display text-[clamp(30px,6vw,52px)] leading-none font-medium text-paper uppercase">
+        <h2 className="pt-1 font-display text-3xl leading-none font-medium text-paper uppercase md:text-5xl md:leading-none">
           Comment ça marche
         </h2>
       </motion.div>
@@ -39,20 +42,20 @@ export default function HowTo({ onStart }) {
           <motion.li
             key={step.numeral}
             initial={{ opacity: 0, y: 50, rotate: 0 }}
-            whileInView={{ opacity: 1, y: 0, rotate: [-2, 1.5, -1][i] }}
+            whileInView={{ opacity: 1, y: 0, rotate: step.rotate }}
             whileHover={{ rotate: 0, y: -6 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{ delay: i * 0.12, type: 'spring', stiffness: 90, damping: 14 }}
-            className="bg-paper p-2 shadow-[0_18px_30px_rgb(0_0_0/0.3)]"
+            className="bg-paper p-2 shadow-xl"
           >
             <div className="flex h-full flex-col border border-dashed border-burgundy/30 p-5 text-burgundy">
               <div className="flex items-start justify-between">
                 <span className="font-display text-5xl leading-none text-wax">{step.numeral}</span>
-                <span className="rounded-full bg-sage px-3 py-1 text-[10px] font-bold tracking-[0.15em] text-paper uppercase">
+                <span className="rounded-full bg-sage px-3 py-1 text-xs font-bold tracking-widest text-paper uppercase">
                   Étape
                 </span>
               </div>
-              <h3 className="pt-5 font-script text-[34px] leading-none">{step.title}</h3>
+              <h3 className="pt-5 font-script text-4xl leading-none">{step.title}</h3>
               <p className="pt-3 text-sm leading-6 text-burgundy/80">{step.text}</p>
             </div>
           </motion.li>

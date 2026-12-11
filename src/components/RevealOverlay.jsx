@@ -6,13 +6,14 @@ export default function RevealOverlay({ giver, receiver, onDone }) {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    const onKey = (e) => e.key === 'Escape' && onDone()
-    window.addEventListener('keydown', onKey)
+    function closeOnEscape(e) {
+      if (e.key === 'Escape') onDone()
+    }
+    window.addEventListener('keydown', closeOnEscape)
     return () => {
-      document.body.style.overflow = previous
-      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', closeOnEscape)
     }
   }, [onDone])
 
@@ -35,7 +36,7 @@ export default function RevealOverlay({ giver, receiver, onDone }) {
         >
           ✕
         </button>
-        <p className="text-xs font-bold tracking-[0.2em] text-bow/80 uppercase">
+        <p className="text-xs font-bold tracking-widest text-bow/80 uppercase">
           {open ? `${giver}, tu offres un cadeau à…` : 'Cette lettre est pour'}
         </p>
         {!open && <h2 className="font-script text-5xl leading-tight sm:text-7xl">{giver}</h2>}
@@ -46,17 +47,17 @@ export default function RevealOverlay({ giver, receiver, onDone }) {
           initial={{ y: 60, opacity: 0, rotate: -4 }}
           animate={{ y: 0, opacity: 1, rotate: open ? 0 : -2 }}
           transition={{ type: 'spring', stiffness: 90, damping: 14 }}
-          style={{ width: 'min(420px, 88vw, calc((100svh - 300px) / 1.06))' }}
+          className="w-full max-w-xs"
         >
-          <div className="aspect-[100/36] w-full" aria-hidden />
+          <div className="aspect-3/1 w-full" aria-hidden />
           <Envelope open={open} initial={giver[0].toUpperCase()}>
-            <div className="flex h-full flex-col items-center justify-center text-burgundy">
-              <span className="text-[10px] font-bold tracking-[0.2em] uppercase">Dear Santa,</span>
-              <p className="max-w-full truncate px-2 pt-2 font-hand text-[clamp(20px,6vw,32px)] leading-[1.6] text-wax">
+            <div className="flex flex-col items-center text-burgundy">
+              <span className="text-xs font-bold tracking-widest uppercase">Dear Santa,</span>
+              <p className="max-w-full truncate px-2 pt-2 font-hand text-2xl leading-relaxed text-wax">
                 {receiver}
               </p>
               <span className="mt-1 h-px w-2/3 bg-burgundy/30" />
-              <span className="pt-2 text-[11px] text-burgundy/80">Chut… garde le secret jusqu’au jour J.</span>
+              <span className="pt-2 text-xs text-burgundy/80">Chut… garde le secret jusqu’au jour J.</span>
             </div>
           </Envelope>
         </motion.div>
@@ -74,7 +75,7 @@ export default function RevealOverlay({ giver, receiver, onDone }) {
           transition={{ delay: open ? 1.2 : 0 }}
           whileTap={{ scale: 0.97 }}
           onClick={open ? onDone : () => setOpen(true)}
-          className="h-14 w-full rounded-full bg-bow font-bold text-ink shadow-[0_14px_30px_rgb(0_0_0/0.3)]"
+          className="h-14 w-full rounded-full bg-bow font-bold text-ink shadow-xl"
         >
           {open ? 'J’ai retenu, refermer et passer' : 'Briser le cachet'}
         </motion.button>

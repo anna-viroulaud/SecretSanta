@@ -24,13 +24,13 @@ export default function NameForm({ participants, onAdd }) {
 
   return (
     <form onSubmit={handleSubmit} noValidate>
-      <label htmlFor="name" className="text-xs font-bold tracking-[0.15em] uppercase">
+      <label htmlFor="name" className="text-xs font-bold tracking-widest uppercase">
         Prénom du participant
       </label>
       <motion.div
         animate={error ? { x: [0, -8, 8, -5, 5, 0] } : { x: 0 }}
         transition={{ duration: 0.4 }}
-        className={`mt-3 flex gap-2 rounded-2xl border-2 bg-white/70 p-2 transition-colors focus-within:border-wax ${
+        className={`mt-3 flex gap-2 rounded-2xl border-2 bg-snow/70 p-2 transition-colors focus-within:border-wax ${
           error ? 'border-wax' : 'border-burgundy/10'
         }`}
       >

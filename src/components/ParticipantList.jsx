@@ -6,22 +6,22 @@ export default function ParticipantList({ participants, onRemove }) {
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
       <AnimatePresence initial={false}>
-        {participants.map((p, i) => (
+        {participants.map((name, i) => (
           <motion.li
-            key={p}
+            key={name}
             layout
             initial={{ opacity: 0, scale: 0.6, rotate: -8 }}
             animate={{ opacity: 1, scale: 1, rotate: i % 2 ? 1 : -1 }}
             exit={{ opacity: 0, scale: 0.6, rotate: 10, transition: { duration: 0.2 } }}
             transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-            className="flex items-center gap-3 rounded-xl border border-dashed border-burgundy/25 bg-white/80 py-2 pr-2 pl-3"
+            className="flex items-center gap-3 rounded-xl border border-dashed border-burgundy/25 bg-snow/80 py-2 pr-2 pl-3"
           >
-            <span className="font-script text-3xl leading-none text-wax">{p[0].toUpperCase()}</span>
-            <span className="flex-1 truncate font-display text-lg">{p}</span>
+            <span className="font-script text-3xl leading-none text-wax">{name[0].toUpperCase()}</span>
+            <span className="flex-1 truncate font-display text-lg">{name}</span>
             <button
               type="button"
-              onClick={() => onRemove(p)}
-              aria-label={`Retirer ${p}`}
+              onClick={() => onRemove(name)}
+              aria-label={`Retirer ${name}`}
               className="grid size-9 place-items-center rounded-full text-burgundy/70 transition-colors hover:bg-bow hover:text-wax"
             >
               ✕

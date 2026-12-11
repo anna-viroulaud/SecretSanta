@@ -10,7 +10,7 @@ export default function RecapModal({ pairs, onClose }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onClick={onClose}
-      className="fixed inset-0 z-50 grid place-items-center bg-ink/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 p-4 backdrop-blur-sm"
     >
       <motion.div
         role="dialog"
@@ -21,13 +21,13 @@ export default function RecapModal({ pairs, onClose }) {
         animate={{ opacity: 1, y: 0, rotate: 0 }}
         exit={{ opacity: 0, y: 50, rotate: 3 }}
         transition={{ type: 'spring', stiffness: 220, damping: 22 }}
-        className="bg-paper-texture max-h-[88svh] w-full max-w-md overflow-y-auto rounded-sm p-2 shadow-2xl"
+        className="max-h-full w-full max-w-md overflow-y-auto rounded-sm bg-paper p-2 shadow-2xl"
       >
         <div className="border border-burgundy/20 p-6 sm:p-8">
           <AnimatePresence mode="wait" initial={false}>
             {!confirmed ? (
               <motion.div key="warn" exit={{ opacity: 0, x: -20 }} className="text-center">
-                <p className="text-xs font-bold tracking-[0.2em] text-wax uppercase">Attention, spoilers</p>
+                <p className="text-xs font-bold tracking-widest text-wax uppercase">Attention, spoilers</p>
                 <h2 id="recap-title" className="pt-2 font-script text-5xl leading-tight">
                   Êtes-vous sûr&nbsp;?
                 </h2>
@@ -59,7 +59,7 @@ export default function RecapModal({ pairs, onClose }) {
                       className="flex items-baseline justify-between gap-3 border-b border-dashed border-burgundy/20 py-3"
                     >
                       <span className="truncate font-display text-lg">{giver}</span>
-                      <span className="shrink-0 text-xs font-bold tracking-[0.15em] text-sage uppercase">offre à</span>
+                      <span className="shrink-0 text-xs font-bold tracking-widest text-sage uppercase">offre à</span>
                       <span className="truncate font-hand text-base text-wax">{receiver}</span>
                     </motion.li>
                   ))}

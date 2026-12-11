@@ -17,21 +17,26 @@ export default function Draw({ pairs, revealed, setRevealed, onRestart, onRedraw
     setCurrent(null)
   }
 
+  function askRedraw() {
+    const confirmed = window.confirm('Refaire un tirage ? Les lettres actuelles seront remplacées.')
+    if (confirmed) onRedraw()
+  }
+
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 md:px-8 md:py-12">
       <BackLink onClick={onRestart}>Modifier la liste</BackLink>
       <section className="mx-auto max-w-2xl pt-4 text-center">
         <p className="font-script text-3xl leading-none text-bow">Chapitre II</p>
-        <h1 className="pt-3 font-display text-[clamp(36px,8vw,64px)] leading-[0.95] font-medium text-paper uppercase">
+        <h1 className="pt-3 font-display text-4xl leading-none font-medium text-paper uppercase md:text-6xl md:leading-none">
           À chacun
           <br />
-          <span className="font-script text-[1.3em] normal-case text-bow">sa lettre</span>
+          <span className="font-script text-5xl leading-none text-bow normal-case md:text-8xl md:leading-none">sa lettre</span>
         </h1>
-        <p className="pt-4 text-[15px] leading-7 text-paper/80 md:text-base">
+        <p className="pt-4 leading-7 text-paper/80">
           Passez l’appareil à tour de rôle. Chacun touche son enveloppe, la lit en secret, puis la
           referme.
         </p>
-        <p className="pt-3 text-xs font-bold tracking-[0.15em] text-bow/80 uppercase">
+        <p className="pt-3 text-xs font-bold tracking-widest text-bow/80 uppercase">
           {revealed.length} / {names.length} lettres ouvertes
         </p>
 
@@ -75,9 +80,7 @@ export default function Draw({ pairs, revealed, setRevealed, onRestart, onRedraw
         </button>
         <button
           type="button"
-          onClick={() => {
-            if (window.confirm('Refaire un tirage ? Les lettres actuelles seront remplacées.')) onRedraw()
-          }}
+          onClick={askRedraw}
           className="rounded-full px-6 py-3 text-sm font-bold text-bow/80 underline-offset-4 transition-colors hover:text-bow hover:underline"
         >
           Refaire un tirage

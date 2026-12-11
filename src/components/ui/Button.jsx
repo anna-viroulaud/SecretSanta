@@ -8,7 +8,7 @@ export default function Button({ onClick, children }) {
       onClick={onClick}
       whileHover={{ scale: 1.03 }}
       whileTap={{ scale: 0.97 }}
-      className="group flex h-14 w-full items-center justify-center gap-3 rounded-full bg-bow px-8 font-bold text-ink shadow-[0_14px_30px_rgb(0_0_0/0.3)] transition-colors hover:bg-white"
+      className="group flex h-14 w-full items-center justify-center gap-3 rounded-full bg-bow px-8 font-bold text-ink shadow-xl transition-colors hover:bg-paper"
     >
       {children}
       <img src={arrowIcon} alt="" width="20" height="20" className="invert transition-transform group-hover:translate-x-1" />

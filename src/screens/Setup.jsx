@@ -15,20 +15,20 @@ export default function Setup({ participants, setParticipants, onDraw, onBack })
   }
 
   function remove(target) {
-    setParticipants(participants.filter((p) => p !== target))
+    setParticipants(participants.filter((name) => name !== target))
   }
 
   return (
-    <main className="mx-auto grid max-w-6xl gap-8 px-4 py-8 md:px-8 md:py-12 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+    <main className="mx-auto grid max-w-6xl gap-8 px-4 py-8 md:px-8 md:py-12 lg:grid-cols-2 lg:gap-14">
       <section className="lg:sticky lg:top-8 lg:self-start">
         <BackLink onClick={onBack}>Retour à l’accueil</BackLink>
         <p className="pt-6 font-script text-3xl leading-none text-bow">Chapitre I</p>
-        <h1 className="pt-3 font-display text-[clamp(38px,8vw,64px)] leading-[0.95] font-medium text-paper uppercase">
+        <h1 className="pt-3 font-display text-4xl leading-none font-medium text-paper uppercase md:text-6xl md:leading-none">
           Qui est
           <br />
-          <span className="font-script text-[1.35em] normal-case text-bow">invité&nbsp;?</span>
+          <span className="font-script text-5xl leading-none text-bow normal-case md:text-8xl md:leading-none">invité&nbsp;?</span>
         </h1>
-        <p className="max-w-md pt-4 text-[15px] leading-7 text-paper/80">
+        <p className="max-w-md pt-4 leading-7 text-paper/80">
           Ajoutez tous les lutins de la tablée. Il faut au moins trois participants pour que la
           magie opère.
         </p>
@@ -37,10 +37,10 @@ export default function Setup({ participants, setParticipants, onDraw, onBack })
           initial={{ rotate: 0, opacity: 0, y: 20 }}
           animate={{ rotate: -2, opacity: 1, y: 0 }}
           transition={{ delay: 0.3, type: 'spring', stiffness: 100 }}
-          className="mt-8 max-w-md bg-paper p-2 shadow-[0_16px_30px_rgb(59_16_21/0.15)]"
+          className="mt-8 max-w-md bg-paper p-2 shadow-xl"
         >
           <div className="stripes p-2">
-            <div className="bg-paper-texture flex gap-4 p-5">
+            <div className="flex bg-paper gap-4 p-5">
               <span className="font-script text-5xl leading-none text-wax">P.S.</span>
               <p className="text-sm leading-6 text-burgundy/80">
                 Utilisez des surnoms si deux personnes portent le même prénom.
@@ -50,7 +50,7 @@ export default function Setup({ participants, setParticipants, onDraw, onBack })
         </motion.div>
       </section>
 
-      <section className="bg-paper-texture rounded-[28px] border border-burgundy/10 p-5 shadow-[0_24px_50px_rgb(59_16_21/0.14)] sm:p-8">
+      <section className="rounded-3xl border border-burgundy/10 bg-paper p-5 shadow-2xl sm:p-8">
         <NameForm participants={participants} onAdd={add} />
 
         <div className="flex items-baseline justify-between pt-8">

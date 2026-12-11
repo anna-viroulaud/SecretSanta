@@ -12,23 +12,23 @@ const item = {
 export default function Landing({ onStart }) {
   return (
     <div className="text-bow">
-      <main className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pt-4 pb-16 md:px-8 lg:min-h-[calc(100svh-80px)] lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pb-10">
+      <main className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pt-4 pb-16 md:px-8 lg:min-h-svh lg:grid-cols-2 lg:gap-12 lg:pb-32">
         <motion.div variants={container} initial="hidden" animate="show" className="text-center lg:text-left">
           <motion.h1
             variants={item}
-            className="font-display text-[clamp(44px,12vw,100px)] leading-[0.92] font-medium tracking-[-0.02em] text-paper uppercase"
+            className="font-display text-5xl leading-none font-medium tracking-tight text-paper uppercase sm:text-7xl sm:leading-none lg:text-8xl lg:leading-none"
           >
             Merry
             <br />
             Secret,
           </motion.h1>
-          <motion.p variants={item} className="-mt-1 font-script text-[clamp(64px,18vw,150px)] leading-[0.9] sm:-mt-3">
+          <motion.p variants={item} className="-mt-1 font-script text-7xl leading-none sm:-mt-3 sm:text-8xl sm:leading-none lg:text-9xl lg:leading-none">
             Santa
           </motion.p>
 
           <motion.p
             variants={item}
-            className="mx-auto mt-6 max-w-md text-[15px] leading-7 text-paper/85 lg:mx-0 lg:text-lg"
+            className="mx-auto mt-6 max-w-md leading-7 text-paper/85 lg:mx-0 lg:text-lg"
           >
             Tirez au sort qui offre à qui, puis passez le téléphone autour de la table : chacun
             ouvre sa lettre en secret.
@@ -50,7 +50,7 @@ export default function Landing({ onStart }) {
 
       <HowTo onStart={onStart} />
 
-      <footer className="mx-auto flex w-full max-w-6xl justify-between border-t border-bow/15 px-5 py-4 text-[10px] font-bold tracking-[0.15em] text-bow/75 uppercase md:px-8">
+      <footer className="mx-auto flex w-full max-w-6xl justify-between border-t border-bow/15 px-5 py-4 text-xs font-bold tracking-widest text-bow/75 uppercase md:px-8">
         <span>Peace, light & gifts</span>
         <span>css-wrapped-2026</span>
       </footer>

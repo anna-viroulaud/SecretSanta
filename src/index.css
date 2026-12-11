@@ -9,6 +9,9 @@
   --color-paper: #f4efe4;
   --color-burgundy: #7b1e2b;
   --color-wax: #9d1c25;
+  --color-wax-light: #c43a40;
+  --color-wax-dark: #6a0f16;
+  --color-snow: #ffffff;
   --color-ink: #3b1015;
 
   --font-display: "Bodoni Moda", Georgia, serif;
@@ -30,14 +33,10 @@ body {
 .bg-argyle {
   background-color: var(--color-forest);
   background-image:
-    radial-gradient(ellipse at center, rgb(45 61 46 / 0.85) 0%, rgb(45 61 46 / 0.35) 70%),
+    radial-gradient(ellipse at center, --alpha(var(--color-forest) / 85%) 0%, --alpha(var(--color-forest) / 35%) 70%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='220'%3E%3Cpath d='M80 0 160 110 80 220 0 110Z' fill='%23324433'/%3E%3C/svg%3E");
   background-size: 100% 100%, 160px 220px;
   background-attachment: fixed;
-}
-
-.bg-paper-texture {
-  background-color: var(--color-paper);
 }
 
 .stripes {
@@ -49,13 +48,17 @@ body {
 }
 
 .stripes-v {
-  background: repeating-linear-gradient(90deg, var(--color-wax) 0 8px, #b8414a 8px 16px);
+  background: repeating-linear-gradient(90deg, var(--color-wax) 0 8px, var(--color-wax-light) 8px 16px);
 }
 
 .argyle-sage {
-  background-color: #6f8c6b;
+  background-color: var(--color-sage);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='36'%3E%3Cpath d='M14 0 28 18 14 36 0 18Z' fill='%23a9c2a4'/%3E%3C/svg%3E");
   background-size: 28px 36px;
+}
+
+.wax-seal {
+  background: radial-gradient(circle at 35% 30%, var(--color-wax-light), var(--color-wax) 55%, var(--color-wax-dark));
 }
 
 .stamp-edge {

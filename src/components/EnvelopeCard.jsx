@@ -17,16 +17,16 @@ export default function EnvelopeCard({ name, index, done, onOpen }) {
         whileHover={{ y: -6, rotate: 0 }}
         whileTap={{ scale: 0.97 }}
         aria-label={`Ouvrir l'enveloppe de ${name}`}
-        className={`relative block aspect-[10/7] w-full overflow-hidden rounded-md text-left shadow-[0_16px_30px_rgb(60_10_20/0.2)] transition-opacity ${
+        className={`relative block aspect-10/7 w-full overflow-hidden rounded-md text-left shadow-xl transition-opacity ${
           done ? 'opacity-60' : ''
         }`}
       >
         <span className="absolute inset-0 bg-envelope" />
         <span
-          className="absolute inset-x-0 top-0 h-[58%] bg-envelope-dark"
+          className="absolute inset-x-0 top-0 h-3/5 bg-envelope-dark"
           style={{ clipPath: 'polygon(0 0, 100% 0, 50% 100%)' }}
         />
-        <span className="absolute top-[58%] left-1/2 -translate-x-1/2 -translate-y-1/2">
+        <span className="absolute top-3/5 left-1/2 -translate-x-1/2 -translate-y-1/2">
           {done ? (
             <span className="grid size-12 place-items-center rounded-full bg-paper text-xl text-wax shadow">✓</span>
           ) : (
@@ -34,7 +34,7 @@ export default function EnvelopeCard({ name, index, done, onOpen }) {
           )}
         </span>
         <span className="absolute inset-x-0 bottom-0 px-5 pb-4">
-          <span className="block text-[10px] font-bold tracking-[0.2em] text-burgundy/75 uppercase">
+          <span className="block text-xs font-bold tracking-widest text-burgundy/75 uppercase">
             {done ? 'Déjà lue' : 'Pour'}
           </span>
           <span className="block truncate font-script text-4xl leading-tight text-ink">{name}</span>

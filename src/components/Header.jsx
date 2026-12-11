@@ -9,12 +9,12 @@ export default function Header({ step, onHome }) {
   return (
     <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5 text-bow md:px-8">
       <button type="button" onClick={onHome} aria-label="Retour à l'accueil" className="flex items-baseline gap-1">
-        <span className="font-display text-sm font-semibold tracking-[0.18em] uppercase">Secret</span>
+        <span className="font-display text-sm font-semibold tracking-widest uppercase">Secret</span>
         <span className="font-script text-3xl leading-none">Santa</span>
       </button>
 
       {step === 0 ? (
-        <span className="text-[10px] font-bold tracking-[0.2em] text-bow/75 uppercase">Noël · 2026</span>
+        <span className="text-xs font-bold tracking-widest text-bow/75 uppercase">Noël · 2026</span>
       ) : (
         <ol className="flex items-center gap-2 sm:gap-3" aria-label="Étapes">
           {STEPS.map((s, i) => {
@@ -40,7 +40,7 @@ export default function Header({ step, onHome }) {
                   <span className={`font-script text-xl leading-none whitespace-nowrap ${active ? '' : 'hidden sm:inline'}`}>{s.label}</span>
                 </span>
                 {done && (
-                  <span className="absolute -top-2 -right-2 grid size-5 place-items-center rounded-full bg-wax text-[10px] text-paper">
+                  <span className="absolute -top-2 -right-2 grid size-5 place-items-center rounded-full bg-wax text-xs text-paper">
                     ✓
                   </span>
                 )}
