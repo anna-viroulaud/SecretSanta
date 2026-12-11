@@ -64,7 +64,6 @@ src/
 ├── main.jsx          point d'entrée : affiche <App />
 ├── App.jsx           données partagées + choix de l'écran affiché
 ├── index.css         thème Tailwind (couleurs, polices, motifs)
-├── assets/           images
 ├── screens/          un fichier par écran : Landing, Setup, Draw
 ├── components/       morceaux des écrans (Header, NameForm, EnvelopeCard…)
 │   └── ui/           petites briques réutilisables (Button, BackLink, Envelope, WaxSeal)

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { motion } from 'motion/react'
 import { getNameError } from '../utils/getNameError'
 
 export default function NameForm({ participants, onAdd }) {
@@ -24,14 +24,14 @@ export default function NameForm({ participants, onAdd }) {
 
   return (
     <form onSubmit={handleSubmit} noValidate>
-      <label htmlFor="name" className="text-xs font-bold tracking-widest uppercase">
+      <label htmlFor="name" className="text-xs font-bold uppercase">
         Prénom du participant
       </label>
       <motion.div
         animate={error ? { x: [0, -8, 8, -5, 5, 0] } : { x: 0 }}
         transition={{ duration: 0.4 }}
-        className={`mt-3 flex gap-2 rounded-2xl border-2 bg-snow/70 p-2 transition-colors focus-within:border-wax ${
-          error ? 'border-wax' : 'border-burgundy/10'
+        className={`mt-3 flex gap-2 rounded-xl border-2 bg-white p-2 ${
+          error ? 'border-red' : 'border-pink-light'
         }`}
       >
         <input
@@ -40,33 +40,23 @@ export default function NameForm({ participants, onAdd }) {
           onChange={handleChange}
           placeholder="Ex. Camille"
           autoComplete="off"
+          maxLength={20}
           aria-invalid={!!error}
           aria-describedby="name-error"
-          className="min-w-0 flex-1 bg-transparent px-3 font-display text-lg outline-none placeholder:text-burgundy/45"
+          className="w-full px-3 font-display text-lg outline-none"
         />
-        <motion.button
+        <button
           type="submit"
-          whileTap={{ scale: 0.9 }}
-          className="flex h-12 shrink-0 items-center gap-2 rounded-xl bg-wax px-4 font-bold text-paper sm:px-5"
+          className="h-12 rounded-xl bg-red px-4 font-bold text-cream"
         >
-          <span className="text-xl leading-none">+</span>
-          <span className="hidden sm:inline">Ajouter</span>
-        </motion.button>
+          Ajouter
+        </button>
       </motion.div>
-      <AnimatePresence>
-        {error && (
-          <motion.p
-            id="name-error"
-            role="alert"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="pt-2 text-sm font-bold text-wax"
-          >
-            {error}
-          </motion.p>
-        )}
-      </AnimatePresence>
+      {error && (
+        <p id="name-error" role="alert" className="pt-2 text-sm font-bold text-red">
+          {error}
+        </p>
+      )}
     </form>
   )
 }

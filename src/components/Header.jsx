@@ -1,52 +1,35 @@
-import { motion } from 'motion/react'
-
 const STEPS = [
-  { numeral: 'I', label: 'la liste' },
-  { numeral: 'II', label: 'le tirage' },
+  { number: 1, numeral: 'I', label: 'la liste' },
+  { number: 2, numeral: 'II', label: 'le tirage' },
 ]
 
 export default function Header({ step, onHome }) {
   return (
-    <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5 text-bow md:px-8">
-      <button type="button" onClick={onHome} aria-label="Retour à l'accueil" className="flex items-baseline gap-1">
-        <span className="font-display text-sm font-semibold tracking-widest uppercase">Secret</span>
-        <span className="font-script text-3xl leading-none">Santa</span>
+    <header className="mx-auto flex max-w-6xl items-center justify-between p-5 text-pink-light">
+      <button type="button" onClick={onHome} aria-label="Retour à l'accueil" className="flex items-center gap-1">
+        <span className="font-display text-sm uppercase">Secret</span>
+        <span className="font-script text-3xl">Santa</span>
       </button>
 
       {step === 0 ? (
-        <span className="text-xs font-bold tracking-widest text-bow/75 uppercase">Noël · 2026</span>
+        <p className="text-xs font-bold uppercase">Noël · 2026</p>
       ) : (
-        <ol className="flex items-center gap-2 sm:gap-3" aria-label="Étapes">
-          {STEPS.map((s, i) => {
-            const n = i + 1
-            const active = n === step
-            const done = n < step
-            return (
-              <motion.li
-                key={s.numeral}
-                aria-current={active ? 'step' : undefined}
-                animate={{ rotate: active ? -4 : 0, scale: active ? 1.05 : 1 }}
-                transition={{ type: 'spring', stiffness: 260, damping: 16 }}
-                className={`relative ${active || done ? 'stamp-edge' : 'p-1'} ${done ? 'opacity-80' : ''}`}
+        <ol className="flex items-center gap-3">
+          {STEPS.map((item) => (
+            <li key={item.number} className={item.number <= step ? 'stamp-edge' : ''}>
+              <p
+                className={`flex items-center gap-2 border border-pink-light px-2 py-1 ${
+                  item.number <= step ? 'bg-cream text-red' : ''
+                }`}
               >
-                <span
-                  className={`flex items-baseline gap-1.5 px-2.5 py-1 sm:px-3 ${
-                    active || done
-                      ? 'border border-wax/30 bg-paper text-wax'
-                      : 'border border-dashed border-bow/45 text-bow/80'
-                  }`}
-                >
-                  <span className="font-display text-base leading-none font-semibold">{s.numeral}</span>
-                  <span className={`font-script text-xl leading-none whitespace-nowrap ${active ? '' : 'hidden sm:inline'}`}>{s.label}</span>
+                <span className="font-display">{item.numeral}</span>
+                <span className={`font-script text-xl ${item.number === step ? '' : 'hidden lg:block'}`}>
+                  {item.label}
                 </span>
-                {done && (
-                  <span className="absolute -top-2 -right-2 grid size-5 place-items-center rounded-full bg-wax text-xs text-paper">
-                    ✓
-                  </span>
-                )}
-              </motion.li>
-            )
-          })}
+                {item.number < step && <span className="text-xs">✓</span>}
+              </p>
+            </li>
+          ))}
         </ol>
       )}
     </header>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { motion } from 'motion/react'
 
 export default function RecapModal({ pairs, onClose }) {
   const [confirmed, setConfirmed] = useState(false)
@@ -9,69 +9,52 @@ export default function RecapModal({ pairs, onClose }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 p-4 backdrop-blur-sm"
+      className="bg-argyle fixed inset-0 z-50 flex items-center justify-center p-4"
     >
-      <motion.div
+      <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="recap-title"
-        onClick={(e) => e.stopPropagation()}
-        initial={{ opacity: 0, y: 50, rotate: -3 }}
-        animate={{ opacity: 1, y: 0, rotate: 0 }}
-        exit={{ opacity: 0, y: 50, rotate: 3 }}
-        transition={{ type: 'spring', stiffness: 220, damping: 22 }}
-        className="max-h-full w-full max-w-md overflow-y-auto rounded-sm bg-paper p-2 shadow-2xl"
+        className="max-h-full w-full max-w-md overflow-y-auto bg-cream p-8 text-center shadow-xl"
       >
-        <div className="border border-burgundy/20 p-6 sm:p-8">
-          <AnimatePresence mode="wait" initial={false}>
-            {!confirmed ? (
-              <motion.div key="warn" exit={{ opacity: 0, x: -20 }} className="text-center">
-                <p className="text-xs font-bold tracking-widest text-wax uppercase">Attention, spoilers</p>
-                <h2 id="recap-title" className="pt-2 font-script text-5xl leading-tight">
-                  Êtes-vous sûr&nbsp;?
-                </h2>
-                <p className="pt-3 text-sm leading-6 text-burgundy/70">
-                  Toutes les combinaisons vont s’afficher. À réserver à l’organisateur en cas
-                  d’oubli.
-                </p>
-                <div className="flex flex-col gap-3 pt-7 sm:flex-row">
-                  <button type="button" onClick={onClose} className="h-12 flex-1 rounded-full border-2 border-burgundy/20 font-bold">
-                    Annuler
-                  </button>
-                  <button type="button" onClick={() => setConfirmed(true)} className="h-12 flex-1 rounded-full bg-wax font-bold text-paper">
-                    Afficher tout
-                  </button>
-                </div>
-              </motion.div>
-            ) : (
-              <motion.div key="list" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}>
-                <h2 id="recap-title" className="text-center font-script text-5xl leading-tight">
-                  Le récapitulatif
-                </h2>
-                <ul className="pt-4">
-                  {Object.entries(pairs).map(([giver, receiver], i) => (
-                    <motion.li
-                      key={giver}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: i * 0.06 }}
-                      className="flex items-baseline justify-between gap-3 border-b border-dashed border-burgundy/20 py-3"
-                    >
-                      <span className="truncate font-display text-lg">{giver}</span>
-                      <span className="shrink-0 text-xs font-bold tracking-widest text-sage uppercase">offre à</span>
-                      <span className="truncate font-hand text-base text-wax">{receiver}</span>
-                    </motion.li>
-                  ))}
-                </ul>
-                <button type="button" onClick={onClose} className="mt-6 h-12 w-full rounded-full bg-forest font-bold text-bow">
-                  Fermer
-                </button>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </motion.div>
+        {!confirmed ? (
+          <>
+            <p className="text-xs font-bold text-red uppercase">Attention, spoilers</p>
+            <h2 id="recap-title" className="pt-2 font-script text-5xl">
+              Êtes-vous sûr ?
+            </h2>
+            <p className="pt-3 text-sm">
+              Toutes les combinaisons vont s’afficher. À réserver à l’organisateur en cas d’oubli.
+            </p>
+            <div className="flex gap-3 pt-6">
+              <button type="button" onClick={onClose} className="h-12 w-full rounded-full border-2 border-pink-light font-bold">
+                Annuler
+              </button>
+              <button type="button" onClick={() => setConfirmed(true)} className="h-12 w-full rounded-full bg-red font-bold text-cream">
+                Afficher tout
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            <h2 id="recap-title" className="font-script text-5xl">
+              Le récapitulatif
+            </h2>
+            <ul className="pt-4">
+              {Object.entries(pairs).map(([giver, receiver]) => (
+                <li key={giver} className="flex items-center justify-between gap-3 border-b border-dashed border-pink-light py-3">
+                  <span className="font-display text-lg">{giver}</span>
+                  <span className="text-xs font-bold text-green-light uppercase">offre à</span>
+                  <span className="font-hand text-red">{receiver}</span>
+                </li>
+              ))}
+            </ul>
+            <button type="button" onClick={onClose} className="mt-6 h-12 w-full rounded-full bg-green font-bold text-pink-light">
+              Fermer
+            </button>
+          </>
+        )}
+      </div>
     </motion.div>
   )
 }

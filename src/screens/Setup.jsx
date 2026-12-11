@@ -1,5 +1,4 @@
 import { motion } from 'motion/react'
-import arrowIcon from '../assets/arrow.svg'
 import NameForm from '../components/NameForm'
 import ParticipantList from '../components/ParticipantList'
 import BackLink from '../components/ui/BackLink'
@@ -19,30 +18,29 @@ export default function Setup({ participants, setParticipants, onDraw, onBack })
   }
 
   return (
-    <main className="mx-auto grid max-w-6xl gap-8 px-4 py-8 md:px-8 md:py-12 lg:grid-cols-2 lg:gap-14">
-      <section className="lg:sticky lg:top-8 lg:self-start">
+    <main className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-8 lg:grid-cols-2">
+      <section>
         <BackLink onClick={onBack}>Retour à l’accueil</BackLink>
-        <p className="pt-6 font-script text-3xl leading-none text-bow">Chapitre I</p>
-        <h1 className="pt-3 font-display text-4xl leading-none font-medium text-paper uppercase md:text-6xl md:leading-none">
+        <p className="pt-6 font-script text-3xl text-pink-light">Chapitre I</p>
+        <h1 className="pt-3 font-display text-4xl text-cream uppercase lg:text-6xl">
           Qui est
           <br />
-          <span className="font-script text-5xl leading-none text-bow normal-case md:text-8xl md:leading-none">invité&nbsp;?</span>
+          <span className="font-script text-5xl text-pink-light normal-case lg:text-8xl">invité&nbsp;?</span>
         </h1>
-        <p className="max-w-md pt-4 leading-7 text-paper/80">
+        <p className="max-w-md pt-4 text-cream">
           Ajoutez tous les lutins de la tablée. Il faut au moins trois participants pour que la
           magie opère.
         </p>
 
         <motion.div
-          initial={{ rotate: 0, opacity: 0, y: 20 }}
-          animate={{ rotate: -2, opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, type: 'spring', stiffness: 100 }}
-          className="mt-8 max-w-md bg-paper p-2 shadow-xl"
+          initial={{ opacity: 0, rotate: 0 }}
+          animate={{ opacity: 1, rotate: -2 }}
+          className="mt-8 max-w-md bg-cream p-2 shadow-xl"
         >
           <div className="stripes p-2">
-            <div className="flex bg-paper gap-4 p-5">
-              <span className="font-script text-5xl leading-none text-wax">P.S.</span>
-              <p className="text-sm leading-6 text-burgundy/80">
+            <div className="flex items-center gap-4 bg-cream p-5">
+              <span className="font-script text-5xl text-red">P.S.</span>
+              <p className="text-sm">
                 Utilisez des surnoms si deux personnes portent le même prénom.
               </p>
             </div>
@@ -50,12 +48,12 @@ export default function Setup({ participants, setParticipants, onDraw, onBack })
         </motion.div>
       </section>
 
-      <section className="rounded-3xl border border-burgundy/10 bg-paper p-5 shadow-2xl sm:p-8">
+      <section className="rounded-3xl bg-cream p-6 shadow-xl">
         <NameForm participants={participants} onAdd={add} />
 
-        <div className="flex items-baseline justify-between pt-8">
-          <h2 className="font-script text-4xl leading-none">La joyeuse équipe</h2>
-          <span className="rounded-full bg-bow px-3 py-1 text-xs font-bold">
+        <div className="flex items-center justify-between pt-8">
+          <h2 className="font-script text-3xl lg:text-4xl">La joyeuse équipe</h2>
+          <span className="rounded-full bg-pink-light px-3 py-1 text-xs font-bold">
             {participants.length} lutin{participants.length > 1 ? 's' : ''}
           </span>
         </div>
@@ -64,19 +62,16 @@ export default function Setup({ participants, setParticipants, onDraw, onBack })
           <ParticipantList participants={participants} onRemove={remove} />
         </div>
 
-        <div className="mt-8 border-t border-dashed border-burgundy/20 pt-6">
-          <motion.button
+        <div className="mt-8 border-t border-dashed border-pink-light pt-6">
+          <button
             type="button"
             onClick={onDraw}
             disabled={!canDraw}
-            whileHover={canDraw ? { scale: 1.02 } : undefined}
-            whileTap={canDraw ? { scale: 0.97 } : undefined}
-            className="flex h-14 w-full items-center justify-center gap-3 rounded-full bg-forest px-6 font-bold text-bow transition-colors disabled:cursor-not-allowed disabled:bg-burgundy/15 disabled:text-burgundy/70"
+            className="h-14 w-full rounded-full bg-green font-bold text-pink-light disabled:opacity-50"
           >
-            Sceller les enveloppes
-            <img src={arrowIcon} alt="" width="20" height="20" className={canDraw ? '' : 'opacity-40 invert'} />
-          </motion.button>
-          <p className="pt-3 text-center text-sm text-burgundy/70">
+            Sceller les enveloppes →
+          </button>
+          <p className="pt-3 text-center text-sm">
             {canDraw
               ? 'Tout le monde est là, place au tirage !'
               : `Encore ${missing} participant${missing > 1 ? 's' : ''} minimum`}

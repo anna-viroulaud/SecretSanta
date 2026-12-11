@@ -1,18 +1,17 @@
 ﻿@import "tailwindcss";
 
 @theme {
-  --color-forest: #2d3d2e;
-  --color-sage: #557352;
-  --color-bow: #f7cfd8;
-  --color-envelope: #e8919e;
-  --color-envelope-dark: #d97786;
-  --color-paper: #f4efe4;
+  --color-green: #2d3d2e;
+  --color-green-light: #557352;
+  --color-pink-light: #f7cfd8;
+  --color-pink: #e8919e;
+  --color-pink-dark: #d97786;
+  --color-cream: #f4efe4;
   --color-burgundy: #7b1e2b;
-  --color-wax: #9d1c25;
-  --color-wax-light: #c43a40;
-  --color-wax-dark: #6a0f16;
-  --color-snow: #ffffff;
-  --color-ink: #3b1015;
+  --color-red: #9d1c25;
+  --color-red-light: #c43a40;
+  --color-red-dark: #6a0f16;
+  --color-brown: #3b1015;
 
   --font-display: "Bodoni Moda", Georgia, serif;
   --font-script: "Pinyon Script", cursive;
@@ -27,42 +26,46 @@ body,
 }
 
 body {
-  @apply bg-forest font-sans text-burgundy antialiased;
+  @apply bg-green font-sans text-burgundy antialiased;
+}
+
+.font-display,
+.font-script {
+  line-height: 1.1;
 }
 
 .bg-argyle {
-  background-color: var(--color-forest);
-  background-image:
-    radial-gradient(ellipse at center, --alpha(var(--color-forest) / 85%) 0%, --alpha(var(--color-forest) / 35%) 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='220'%3E%3Cpath d='M80 0 160 110 80 220 0 110Z' fill='%23324433'/%3E%3C/svg%3E");
-  background-size: 100% 100%, 160px 220px;
+  background-color: var(--color-green);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='220'%3E%3Cpath d='M80 0 160 110 80 220 0 110Z' fill='%23324433'/%3E%3C/svg%3E");
+  background-size: 160px 220px;
   background-attachment: fixed;
 }
 
 .stripes {
   background-image: repeating-linear-gradient(
     90deg,
-    var(--color-wax) 0 10px,
-    var(--color-paper) 10px 20px
+    var(--color-red) 0 10px,
+    var(--color-cream) 10px 20px
   );
 }
 
 .stripes-v {
-  background: repeating-linear-gradient(90deg, var(--color-wax) 0 8px, var(--color-wax-light) 8px 16px);
+  background: repeating-linear-gradient(90deg, var(--color-red) 0 8px, var(--color-red-light) 8px 16px);
 }
 
-.argyle-sage {
-  background-color: var(--color-sage);
+.argyle-light {
+  background-color: var(--color-green-light);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='36'%3E%3Cpath d='M14 0 28 18 14 36 0 18Z' fill='%23a9c2a4'/%3E%3C/svg%3E");
   background-size: 28px 36px;
 }
 
 .wax-seal {
-  background: radial-gradient(circle at 35% 30%, var(--color-wax-light), var(--color-wax) 55%, var(--color-wax-dark));
+  background: radial-gradient(circle at 35% 30%, var(--color-red-light), var(--color-red) 55%, var(--color-red-dark));
 }
 
 .stamp-edge {
   padding: 4px;
-  background: radial-gradient(circle at 4px 4px, transparent 2.2px, var(--color-paper) 2.6px) -4px -4px / 8px 8px;
-  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.25));
+  background-image: radial-gradient(circle at 4px 4px, transparent 2.2px, var(--color-cream) 2.6px);
+  background-position: -4px -4px;
+  background-size: 8px 8px;
 }

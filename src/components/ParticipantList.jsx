@@ -1,28 +1,37 @@
 import { AnimatePresence, motion } from 'motion/react'
 
 export default function ParticipantList({ participants, onRemove }) {
-  if (participants.length === 0) return <EmptyState />
+  if (participants.length === 0) {
+    return (
+      <div className="rounded-xl border-2 border-dashed border-pink-light p-10 text-center">
+        <p className="text-4xl">✉️</p>
+        <p className="pt-3 font-display text-lg">La liste attend ses lutins</p>
+        <p className="pt-1 text-sm">Ajoutez le premier prénom ci-dessus</p>
+      </div>
+    )
+  }
 
   return (
-    <ul className="grid gap-3 sm:grid-cols-2">
+    <ul className="grid gap-3 lg:grid-cols-2">
       <AnimatePresence initial={false}>
-        {participants.map((name, i) => (
+        {participants.map((name) => (
           <motion.li
             key={name}
             layout
-            initial={{ opacity: 0, scale: 0.6, rotate: -8 }}
-            animate={{ opacity: 1, scale: 1, rotate: i % 2 ? 1 : -1 }}
-            exit={{ opacity: 0, scale: 0.6, rotate: 10, transition: { duration: 0.2 } }}
-            transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-            className="flex items-center gap-3 rounded-xl border border-dashed border-burgundy/25 bg-snow/80 py-2 pr-2 pl-3"
+            initial={{ opacity: 0, scale: 0.6 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.6 }}
+            className="flex items-center justify-between rounded-xl border border-dashed border-pink-light bg-white px-3 py-2"
           >
-            <span className="font-script text-3xl leading-none text-wax">{name[0].toUpperCase()}</span>
-            <span className="flex-1 truncate font-display text-lg">{name}</span>
+            <p className="flex items-center gap-3 font-display text-lg">
+              <span className="font-script text-3xl text-red">{name[0].toUpperCase()}</span>
+              {name}
+            </p>
             <button
               type="button"
               onClick={() => onRemove(name)}
               aria-label={`Retirer ${name}`}
-              className="grid size-9 place-items-center rounded-full text-burgundy/70 transition-colors hover:bg-bow hover:text-wax"
+              className="h-10 w-10 rounded-full hover:bg-pink-light"
             >
               ✕
             </button>
@@ -30,22 +39,5 @@ export default function ParticipantList({ participants, onRemove }) {
         ))}
       </AnimatePresence>
     </ul>
-  )
-}
-
-function EmptyState() {
-  return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-burgundy/15 px-4 py-12 text-center">
-      <motion.span
-        animate={{ y: [0, -6, 0], rotate: [-4, 4, -4] }}
-        transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-        className="text-4xl"
-        aria-hidden
-      >
-        ✉️
-      </motion.span>
-      <p className="pt-3 font-display text-lg">La liste attend ses lutins</p>
-      <p className="pt-1 text-sm text-burgundy/70">Ajoutez le premier prénom ci-dessus</p>
-    </div>
   )
 }

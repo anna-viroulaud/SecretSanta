@@ -23,20 +23,20 @@ export default function Draw({ pairs, revealed, setRevealed, onRestart, onRedraw
   }
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 md:px-8 md:py-12">
+    <main className="mx-auto max-w-6xl px-5 py-8">
       <BackLink onClick={onRestart}>Modifier la liste</BackLink>
       <section className="mx-auto max-w-2xl pt-4 text-center">
-        <p className="font-script text-3xl leading-none text-bow">Chapitre II</p>
-        <h1 className="pt-3 font-display text-4xl leading-none font-medium text-paper uppercase md:text-6xl md:leading-none">
+        <p className="font-script text-3xl text-pink-light">Chapitre II</p>
+        <h1 className="pt-3 font-display text-4xl text-cream uppercase lg:text-6xl">
           À chacun
           <br />
-          <span className="font-script text-5xl leading-none text-bow normal-case md:text-8xl md:leading-none">sa lettre</span>
+          <span className="font-script text-5xl text-pink-light normal-case lg:text-8xl">sa lettre</span>
         </h1>
-        <p className="pt-4 leading-7 text-paper/80">
+        <p className="pt-4 text-cream">
           Passez l’appareil à tour de rôle. Chacun touche son enveloppe, la lit en secret, puis la
           referme.
         </p>
-        <p className="pt-3 text-xs font-bold tracking-widest text-bow/80 uppercase">
+        <p className="pt-3 text-xs font-bold text-pink-light uppercase">
           {revealed.length} / {names.length} lettres ouvertes
         </p>
 
@@ -45,7 +45,7 @@ export default function Draw({ pairs, revealed, setRevealed, onRestart, onRedraw
             <motion.p
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="mx-auto mt-5 w-fit rounded-full bg-bow px-5 py-2 text-sm font-bold text-ink"
+              className="mt-5 rounded-full bg-pink-light px-5 py-2 text-sm font-bold text-brown"
             >
               Tout le monde a sa lettre. Joyeux Noël ! 
             </motion.p>
@@ -53,12 +53,7 @@ export default function Draw({ pairs, revealed, setRevealed, onRestart, onRedraw
         </AnimatePresence>
       </section>
 
-      <motion.ul
-        className="grid gap-5 pt-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7"
-        initial="hidden"
-        animate="show"
-        variants={{ show: { transition: { staggerChildren: 0.08 } } }}
-      >
+      <ul className="grid gap-6 pt-10 lg:grid-cols-3">
         {names.map((name, i) => (
           <EnvelopeCard
             key={name}
@@ -68,20 +63,20 @@ export default function Draw({ pairs, revealed, setRevealed, onRestart, onRedraw
             onOpen={() => setCurrent(name)}
           />
         ))}
-      </motion.ul>
+      </ul>
 
-      <div className="flex flex-wrap items-center justify-center gap-3 pt-12">
+      <div className="flex flex-col items-center justify-center gap-3 pt-12 lg:flex-row">
         <button
           type="button"
           onClick={() => setShowRecap(true)}
-          className="rounded-full border-2 border-bow/50 px-6 py-3 text-sm font-bold text-bow transition-colors hover:border-bow hover:bg-bow/10"
+          className="rounded-full border-2 border-pink-light px-6 py-3 text-sm font-bold text-pink-light hover:bg-green-light"
         >
           Voir le récapitulatif
         </button>
         <button
           type="button"
           onClick={askRedraw}
-          className="rounded-full px-6 py-3 text-sm font-bold text-bow/80 underline-offset-4 transition-colors hover:text-bow hover:underline"
+          className="rounded-full px-6 py-3 text-sm font-bold text-pink-light hover:underline"
         >
           Refaire un tirage
         </button>

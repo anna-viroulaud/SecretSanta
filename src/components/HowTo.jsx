@@ -24,53 +24,47 @@ const HOW_TO = [
 
 export default function HowTo({ onStart }) {
   return (
-    <section id="comment" className="mx-auto max-w-6xl scroll-mt-6 px-5 pb-16 md:px-8 md:pb-24">
+    <section id="comment" className="mx-auto max-w-6xl px-5 pb-16">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.5 }}
+        viewport={{ once: true }}
         className="text-center"
       >
-        <p className="font-script text-4xl leading-none text-bow md:text-5xl">Mode d’emploi</p>
-        <h2 className="pt-1 font-display text-3xl leading-none font-medium text-paper uppercase md:text-5xl md:leading-none">
+        <p className="font-script text-4xl text-pink-light">Mode d’emploi</p>
+        <h2 className="font-display text-3xl text-cream uppercase lg:text-5xl">
           Comment ça marche
         </h2>
       </motion.div>
 
-      <ol className="mt-10 grid gap-6 md:grid-cols-3 md:gap-8">
+      <ol className="mt-10 grid gap-6 lg:grid-cols-3">
         {HOW_TO.map((step, i) => (
           <motion.li
             key={step.numeral}
-            initial={{ opacity: 0, y: 50, rotate: 0 }}
+            initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0, rotate: step.rotate }}
-            whileHover={{ rotate: 0, y: -6 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ delay: i * 0.12, type: 'spring', stiffness: 90, damping: 14 }}
-            className="bg-paper p-2 shadow-xl"
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.1 }}
+            className="bg-cream p-2 shadow-xl"
           >
-            <div className="flex h-full flex-col border border-dashed border-burgundy/30 p-5 text-burgundy">
-              <div className="flex items-start justify-between">
-                <span className="font-display text-5xl leading-none text-wax">{step.numeral}</span>
-                <span className="rounded-full bg-sage px-3 py-1 text-xs font-bold tracking-widest text-paper uppercase">
+            <div className="h-full border border-dashed border-pink-light p-5 text-burgundy">
+              <div className="flex items-center justify-between">
+                <span className="font-display text-5xl text-red">{step.numeral}</span>
+                <span className="rounded-full bg-green-light px-3 py-1 text-xs font-bold text-cream uppercase">
                   Étape
                 </span>
               </div>
-              <h3 className="pt-5 font-script text-4xl leading-none">{step.title}</h3>
-              <p className="pt-3 text-sm leading-6 text-burgundy/80">{step.text}</p>
+              <h3 className="pt-5 font-script text-4xl">{step.title}</h3>
+              <p className="pt-3 text-sm">{step.text}</p>
             </div>
           </motion.li>
         ))}
       </ol>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        className="mx-auto mt-12 max-w-sm text-center"
-      >
-        <p className="pb-4 text-sm text-paper/80">Pas d’inscription, tout reste sur votre appareil.</p>
+      <div className="mx-auto mt-12 max-w-sm text-center">
+        <p className="pb-4 text-sm text-cream">Pas d’inscription, tout reste sur votre appareil.</p>
         <Button onClick={onStart}>C’est parti</Button>
-      </motion.div>
+      </div>
     </section>
   )
 }

@@ -1,21 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { motion } from 'motion/react'
+import Button from './ui/Button'
 import Envelope from './ui/Envelope'
 
 export default function RevealOverlay({ giver, receiver, onDone }) {
   const [open, setOpen] = useState(false)
-
-  useEffect(() => {
-    document.body.style.overflow = 'hidden'
-    function closeOnEscape(e) {
-      if (e.key === 'Escape') onDone()
-    }
-    window.addEventListener('keydown', closeOnEscape)
-    return () => {
-      document.body.style.overflow = ''
-      window.removeEventListener('keydown', closeOnEscape)
-    }
-  }, [onDone])
 
   return (
     <motion.div
@@ -25,64 +14,38 @@ export default function RevealOverlay({ giver, receiver, onDone }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="bg-argyle fixed inset-0 z-50 flex h-svh flex-col text-bow"
+      className="bg-argyle fixed inset-0 z-50 flex flex-col items-center justify-between overflow-y-auto p-6 text-center text-pink-light"
     >
-      <div className="relative shrink-0 px-5 pt-6 text-center sm:pt-10">
-        <button
-          type="button"
-          onClick={onDone}
-          aria-label="Fermer"
-          className="absolute top-4 right-4 grid size-10 place-items-center rounded-full bg-bow/15 text-lg text-bow transition-colors hover:bg-bow/30"
-        >
-          ✕
-        </button>
-        <p className="text-xs font-bold tracking-widest text-bow/80 uppercase">
+      <div>
+        <p className="text-xs font-bold uppercase">
           {open ? `${giver}, tu offres un cadeau à…` : 'Cette lettre est pour'}
         </p>
-        {!open && <h2 className="font-script text-5xl leading-tight sm:text-7xl">{giver}</h2>}
+        {!open && <h2 className="font-script text-6xl">{giver}</h2>}
       </div>
 
-      <div className="grid min-h-0 flex-1 place-items-center px-5">
-        <motion.div
-          initial={{ y: 60, opacity: 0, rotate: -4 }}
-          animate={{ y: 0, opacity: 1, rotate: open ? 0 : -2 }}
-          transition={{ type: 'spring', stiffness: 90, damping: 14 }}
-          className="w-full max-w-xs"
-        >
-          <div className="aspect-3/1 w-full" aria-hidden />
-          <Envelope open={open} initial={giver[0].toUpperCase()}>
-            <div className="flex flex-col items-center text-burgundy">
-              <span className="text-xs font-bold tracking-widest uppercase">Dear Santa,</span>
-              <p className="max-w-full truncate px-2 pt-2 font-hand text-2xl leading-relaxed text-wax">
-                {receiver}
-              </p>
-              <span className="mt-1 h-px w-2/3 bg-burgundy/30" />
-              <span className="pt-2 text-xs text-burgundy/80">Chut… garde le secret jusqu’au jour J.</span>
-            </div>
-          </Envelope>
-        </motion.div>
+      <div className="w-full max-w-xs pt-32">
+        <Envelope open={open} initial={giver[0].toUpperCase()}>
+          <div className="text-burgundy">
+            <p className="text-xs font-bold uppercase">Dear Santa,</p>
+            <p className="font-hand text-2xl text-red">{receiver}</p>
+            <p className="pt-2 text-xs">Chut… garde le secret jusqu’au jour J.</p>
+          </div>
+        </Envelope>
       </div>
 
-      <div className="mx-auto w-full max-w-sm shrink-0 px-5 pt-4 pb-6 text-center sm:pb-10">
-        <p className="pb-4 text-sm text-bow/85">
-          {open ? 'Mémorise ce prénom, puis referme la lettre.' : 'Vérifie que personne ne regarde par-dessus ton épaule.'}
+      <div className="w-full max-w-sm pt-6">
+        <p className="pb-4 text-sm">
+          {open ? 'Mémorise ce prénom, puis referme la lettre.' : 'Vérifie que personne ne regarde.'}
         </p>
-        <motion.button
-          key={open ? 'close' : 'open'}
-          type="button"
-          initial={{ scale: 0.9, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ delay: open ? 1.2 : 0 }}
-          whileTap={{ scale: 0.97 }}
-          onClick={open ? onDone : () => setOpen(true)}
-          className="h-14 w-full rounded-full bg-bow font-bold text-ink shadow-xl"
-        >
-          {open ? 'J’ai retenu, refermer et passer' : 'Briser le cachet'}
-        </motion.button>
-        {!open && (
-          <button type="button" onClick={onDone} className="mt-3 py-2 text-sm font-bold text-bow/75 underline-offset-4 hover:underline">
-            Ce n’est pas moi, retour
-          </button>
+        {open ? (
+          <Button onClick={onDone}>J’ai retenu, refermer et passer</Button>
+        ) : (
+          <>
+            <Button onClick={() => setOpen(true)}>Briser le cachet</Button>
+            <button type="button" onClick={onDone} className="pt-4 text-sm font-bold hover:underline">
+              Ce n’est pas moi, retour
+            </button>
+          </>
         )}
       </div>
     </motion.div>
