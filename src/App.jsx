@@ -7,6 +7,9 @@ import Landing from './screens/Landing'
 import Setup from './screens/Setup'
 import Draw from './screens/Draw'
 
+// Numéro d'étape affiché dans la barre de navigation
+const STEPS = { home: 0, setup: 1, draw: 2 }
+
 // Transition commune entre les écrans
 const pageTransition = {
   initial: { opacity: 0, y: 24 },
@@ -44,29 +47,21 @@ export default function App() {
   // Sécurité : si le tirage a disparu, on revient à la saisie
   const current = screen === 'draw' && !pairs ? 'setup' : screen
 
-  if (current === 'home') {
-    return (
-      <AnimatePresence mode="wait">
-        <motion.div key="home" {...pageTransition}>
-          <Landing onStart={() => setScreen('setup')} />
-        </motion.div>
-      </AnimatePresence>
-    )
-  }
-
   return (
     <div className="bg-argyle min-h-svh">
-      <Header step={current === 'draw' ? 2 : 1} onHome={() => setScreen('home')} />
+      <Header step={STEPS[current]} onHome={() => setScreen('home')} />
       <AnimatePresence mode="wait">
         <motion.div key={current} {...pageTransition}>
-          {current === 'setup' ? (
+          {current === 'home' && <Landing onStart={() => setScreen('setup')} />}
+          {current === 'setup' && (
             <Setup
               participants={participants}
               setParticipants={setParticipants}
               onDraw={launchDraw}
               onBack={() => setScreen('home')}
             />
-          ) : (
+          )}
+          {current === 'draw' && (
             <Draw
               pairs={pairs}
               revealed={revealed}

@@ -1,8 +1,8 @@
 import { motion } from 'motion/react'
-import WaxSeal from './WaxSeal'
+import WaxSeal from './ui/WaxSeal'
 
 /**
- * Illustration d'accueil (variante 2) : une grande étiquette cadeau
+ * Illustration d'accueil : une grande étiquette cadeau
  * suspendue à un ruban, qui se balance doucement. Derrière, trois cartes
  * postales en éventail comme une main de cartes.
  */

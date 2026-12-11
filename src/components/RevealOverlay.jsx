@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
-import Envelope from './Envelope'
+import Envelope from './ui/Envelope'
 
 /**
  * Écran privé plein écran : l'enveloppe de `giver` s'ouvre et la lettre

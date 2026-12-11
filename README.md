@@ -56,3 +56,18 @@
 # Cadeau
 
 [css-wrapped-2026](https://chrome.dev/css-wrapped-2026)
+
+# Architecture du projet
+
+```
+src/
+├── main.jsx          point d'entrée : affiche <App />
+├── App.jsx           données partagées + choix de l'écran affiché
+├── index.css         thème Tailwind (couleurs, polices, motifs)
+├── assets/           images
+├── screens/          un fichier par écran : Landing, Setup, Draw
+├── components/       morceaux des écrans (Header, NameForm, EnvelopeCard…)
+│   └── ui/           petites briques réutilisables (Button, BackLink, Envelope, WaxSeal)
+├── hooks/            useLocalStorage (sauvegarde dans le navigateur)
+└── utils/            fonctions sans React (tirage, vérification du prénom)
+```

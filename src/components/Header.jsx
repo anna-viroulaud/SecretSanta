@@ -1,5 +1,4 @@
 import { motion } from 'motion/react'
-import Brand from './Brand'
 
 const STEPS = [
   { numeral: 'I', label: 'la liste' },
@@ -7,18 +6,21 @@ const STEPS = [
 ]
 
 /**
- * En-tête des écrans 2 et 3.
- * Les étapes sont deux petits timbres : l'étape en cours est « tamponnée »
- * (papier crème, penchée, cachet), les autres restent en pointillés.
+ * Barre de navigation, identique sur tous les écrans et fondue dans le fond.
+ * `step` : 0 = accueil (pas d'étapes), 1 = la liste, 2 = le tirage.
+ * L'étape en cours est un petit timbre penché, les autres sont en pointillés.
  */
 export default function Header({ step, onHome }) {
   return (
-    <header className="sticky top-0 z-30 border-b border-bow/15 bg-forest/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 md:px-8">
-        <button type="button" onClick={onHome} aria-label="Retour à l'accueil">
-          <Brand light />
-        </button>
+    <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5 text-bow md:px-8">
+      <button type="button" onClick={onHome} aria-label="Retour à l'accueil" className="flex items-baseline gap-1">
+        <span className="font-display text-sm font-semibold tracking-[0.18em] uppercase">Secret</span>
+        <span className="font-script text-3xl leading-none">Santa</span>
+      </button>
 
+      {step === 0 ? (
+        <span className="text-[10px] font-bold tracking-[0.2em] text-bow/75 uppercase">Noël · 2026</span>
+      ) : (
         <ol className="flex items-center gap-2 sm:gap-3" aria-label="Étapes">
           {STEPS.map((s, i) => {
             const n = i + 1
@@ -51,7 +53,7 @@ export default function Header({ step, onHome }) {
             )
           })}
         </ol>
-      </div>
+      )}
     </header>
   )
 }

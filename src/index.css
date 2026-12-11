@@ -7,14 +7,11 @@
  */
 @theme {
   --color-forest: #2d3d2e;      /* fond vert sapin */
-  --color-forest-light: #3a4d3b;/* losanges */
   --color-sage: #557352;        /* vert sauge (accents, typo cartes) */
   --color-bow: #f7cfd8;         /* rose du nœud */
-  --color-blush: #f1dcd9;       /* fond rose pâle (écran tirage) */
   --color-envelope: #e8919e;    /* enveloppe */
   --color-envelope-dark: #d97786;
   --color-paper: #f4efe4;       /* papier crème */
-  --color-paper-dark: #e9e1d0;
   --color-burgundy: #7b1e2b;    /* texte principal sur papier */
   --color-wax: #9d1c25;         /* cachet de cire, boutons */
   --color-ink: #3b1015;         /* texte très foncé */
