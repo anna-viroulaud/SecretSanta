@@ -5,11 +5,6 @@ import RecapModal from '../components/RecapModal'
 import RevealOverlay from '../components/RevealOverlay'
 import BackLink from '../components/ui/BackLink'
 
-/**
- * Écran 3 : une enveloppe scellée par participant.
- * Grille : 1 colonne (mobile), 2 (tablette), 3 (ordinateur).
- * Les paires ne sont jamais toutes visibles, sauf via le récap protégé.
- */
 export default function Draw({ pairs, revealed, setRevealed, onRestart, onRedraw }) {
   const [current, setCurrent] = useState(null)
   const [showRecap, setShowRecap] = useState(false)
@@ -40,7 +35,6 @@ export default function Draw({ pairs, revealed, setRevealed, onRestart, onRedraw
           {revealed.length} / {names.length} lettres ouvertes
         </p>
 
-        {/* Message de fin quand tout le monde a lu sa lettre */}
         <AnimatePresence>
           {allDone && (
             <motion.p
@@ -48,7 +42,7 @@ export default function Draw({ pairs, revealed, setRevealed, onRestart, onRedraw
               animate={{ opacity: 1, scale: 1 }}
               className="mx-auto mt-5 w-fit rounded-full bg-bow px-5 py-2 text-sm font-bold text-ink"
             >
-              Tout le monde a sa lettre. Joyeux Noël ! 🎁
+              Tout le monde a sa lettre. Joyeux Noël ! 
             </motion.p>
           )}
         </AnimatePresence>

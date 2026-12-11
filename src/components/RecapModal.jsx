@@ -1,10 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 
-/**
- * Vue organisateur protégée : confirmation « attention aux spoilers »,
- * puis la liste complète présentée comme une lettre manuscrite.
- */
 export default function RecapModal({ pairs, onClose }) {
   const [confirmed, setConfirmed] = useState(false)
 

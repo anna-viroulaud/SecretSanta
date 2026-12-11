@@ -1,6 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
 
-/** Liste des participants, avec un bouton ✕ pour retirer chacun. */
 export default function ParticipantList({ participants, onRemove }) {
   if (participants.length === 0) return <EmptyState />
 
@@ -34,7 +33,6 @@ export default function ParticipantList({ participants, onRemove }) {
   )
 }
 
-/** Message affiché quand la liste est vide. */
 function EmptyState() {
   return (
     <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-burgundy/15 px-4 py-12 text-center">

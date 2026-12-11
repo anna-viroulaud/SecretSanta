@@ -1,19 +1,11 @@
 import { motion } from 'motion/react'
 import WaxSeal from './WaxSeal'
 
-/**
- * Enveloppe rose en CSS. Quand `open` passe à true :
- * 1. le rabat pivote vers le haut (rotateX),
- * 2. la lettre glisse hors de l'enveloppe.
- * `children` = contenu de la lettre.
- */
 export default function Envelope({ open = false, initial = 'S', children, className = '' }) {
   return (
     <div className={`relative aspect-[10/7] w-full [perspective:1000px] ${className}`}>
-      {/* Dos de l'enveloppe */}
       <div className="absolute inset-0 rounded-md bg-envelope-dark shadow-[0_24px_40px_rgb(60_10_20/0.35)]" />
 
-      {/* Lettre */}
       <motion.div
         initial={false}
         animate={{ y: open ? '-58%' : '0%' }}
@@ -23,7 +15,6 @@ export default function Envelope({ open = false, initial = 'S', children, classN
         {children}
       </motion.div>
 
-      {/* Poche avant (devant la lettre) */}
       <div
         className="absolute inset-0 z-[2] rounded-md bg-envelope"
         style={{ clipPath: 'polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%)' }}
@@ -35,7 +26,6 @@ export default function Envelope({ open = false, initial = 'S', children, classN
         </p>
       </div>
 
-      {/* Rabat */}
       <motion.div
         initial={false}
         animate={{ rotateX: open ? 180 : 0, zIndex: open ? 0 : 3 }}

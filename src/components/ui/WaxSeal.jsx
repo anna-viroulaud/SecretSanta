@@ -1,4 +1,3 @@
-/** Cachet de cire rouge avec une initiale en calligraphie. */
 export default function WaxSeal({ letter = 'S', size = 56, className = '' }) {
   return (
     <span
@@ -8,7 +7,6 @@ export default function WaxSeal({ letter = 'S', size = 56, className = '' }) {
         height: size,
         fontSize: size * 0.55,
         background: 'radial-gradient(circle at 35% 30%, #c43a40, var(--color-wax) 55%, #6a0f16)',
-        // contour irrégulier de cire écrasée
         borderRadius: '48% 52% 50% 50% / 52% 48% 52% 48%',
       }}
       aria-hidden

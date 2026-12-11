@@ -1,7 +1,6 @@
 import { motion } from 'motion/react'
 import Button from './ui/Button'
 
-// Les 3 étapes de la section « Comment ça marche »
 const HOW_TO = [
   {
     numeral: 'I',
@@ -20,7 +19,6 @@ const HOW_TO = [
   },
 ]
 
-/** Section « Comment ça marche » : 3 cartes postales puis un bouton pour commencer. */
 export default function HowTo({ onStart }) {
   return (
     <section id="comment" className="mx-auto max-w-6xl scroll-mt-6 px-5 pb-16 md:px-8 md:pb-24">

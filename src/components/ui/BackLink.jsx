@@ -1,4 +1,3 @@
-/** Lien « ← Retour » utilisé en haut des écrans 2 et 3. */
 export default function BackLink({ onClick, children }) {
   return (
     <button

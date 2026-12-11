@@ -2,13 +2,12 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { getNameError } from '../utils/getNameError'
 
-/** Champ « Prénom du participant » : vérifie le prénom puis appelle `onAdd`. */
 export default function NameForm({ participants, onAdd }) {
   const [name, setName] = useState('')
   const [error, setError] = useState('')
 
   function handleSubmit(e) {
-    e.preventDefault() // la touche Entrée soumet aussi le formulaire
+    e.preventDefault()
 
     const message = getNameError(name, participants)
     setError(message)

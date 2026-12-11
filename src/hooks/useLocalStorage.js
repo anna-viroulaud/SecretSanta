@@ -1,9 +1,5 @@
 import { useEffect, useState } from 'react'
 
-/**
- * Comme useState, mais la valeur est sauvegardée dans le localStorage
- * pour survivre à un rechargement de la page (bonus du cahier des charges).
- */
 export function useLocalStorage(key, initialValue) {
   const [value, setValue] = useState(() => {
     try {

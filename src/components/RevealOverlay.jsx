@@ -2,17 +2,9 @@ import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 import Envelope from './ui/Envelope'
 
-/**
- * Écran privé plein écran : l'enveloppe de `giver` s'ouvre et la lettre
- * glisse vers le haut pour révéler le prénom de `receiver`.
- *
- * Mise en page en 3 bandes (haut / enveloppe / boutons) qui tient
- * toujours dans la hauteur de l'écran : pas besoin de défiler.
- */
 export default function RevealOverlay({ giver, receiver, onDone }) {
   const [open, setOpen] = useState(false)
 
-  // Bloque le défilement de la page derrière + touche Échap pour fermer
   useEffect(() => {
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -34,7 +26,6 @@ export default function RevealOverlay({ giver, receiver, onDone }) {
       exit={{ opacity: 0 }}
       className="bg-argyle fixed inset-0 z-50 flex h-svh flex-col text-bow"
     >
-      {/* Bande du haut : à qui est cet écran */}
       <div className="relative shrink-0 px-5 pt-6 text-center sm:pt-10">
         <button
           type="button"
@@ -50,17 +41,13 @@ export default function RevealOverlay({ giver, receiver, onDone }) {
         {!open && <h2 className="font-script text-5xl leading-tight sm:text-7xl">{giver}</h2>}
       </div>
 
-      {/* Bande centrale : l'enveloppe, dimensionnée pour tenir dans l'écran */}
       <div className="grid min-h-0 flex-1 place-items-center px-5">
         <motion.div
           initial={{ y: 60, opacity: 0, rotate: -4 }}
           animate={{ y: 0, opacity: 1, rotate: open ? 0 : -2 }}
           transition={{ type: 'spring', stiffness: 90, damping: 14 }}
-          // largeur = la plus petite entre 420px, 88 % de l'écran, et ce que permet la hauteur
           style={{ width: 'min(420px, 88vw, calc((100svh - 300px) / 1.06))' }}
         >
-          {/* Espace réservé à la lettre qui monte : 36 % de la largeur de l'enveloppe.
-              (bloc à part, car un padding en % se calculerait sur la largeur de l'écran) */}
           <div className="aspect-[100/36] w-full" aria-hidden />
           <Envelope open={open} initial={giver[0].toUpperCase()}>
             <div className="flex h-full flex-col items-center justify-center text-burgundy">
@@ -75,7 +62,6 @@ export default function RevealOverlay({ giver, receiver, onDone }) {
         </motion.div>
       </div>
 
-      {/* Bande du bas : consigne + action, toujours visible */}
       <div className="mx-auto w-full max-w-sm shrink-0 px-5 pt-4 pb-6 text-center sm:pb-10">
         <p className="pb-4 text-sm text-bow/85">
           {open ? 'Mémorise ce prénom, puis referme la lettre.' : 'Vérifie que personne ne regarde par-dessus ton épaule.'}

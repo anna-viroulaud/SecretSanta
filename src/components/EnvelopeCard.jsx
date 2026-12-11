@@ -1,10 +1,8 @@
 import { motion } from 'motion/react'
 import WaxSeal from './ui/WaxSeal'
 
-// Petites inclinaisons qui se répètent toutes les 3 enveloppes
 const ROTATIONS = [-1.5, 1, -0.5]
 
-/** Enveloppe d'un participant dans la grille (`done` = lettre déjà lue). */
 export default function EnvelopeCard({ name, index, done, onOpen }) {
   return (
     <motion.li

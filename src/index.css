@@ -1,20 +1,15 @@
 ﻿@import "tailwindcss";
 
-/*
- * Direction artistique « carte postale vintage » :
- * vert sapin + losanges, nœud rose poudré, papier crème, enveloppe rose
- * fermée par un cachet de cire bordeaux.
- */
 @theme {
-  --color-forest: #2d3d2e;      /* fond vert sapin */
-  --color-sage: #557352;        /* vert sauge (accents, typo cartes) */
-  --color-bow: #f7cfd8;         /* rose du nœud */
-  --color-envelope: #e8919e;    /* enveloppe */
+  --color-forest: #2d3d2e;
+  --color-sage: #557352;
+  --color-bow: #f7cfd8;
+  --color-envelope: #e8919e;
   --color-envelope-dark: #d97786;
-  --color-paper: #f4efe4;       /* papier crème */
-  --color-burgundy: #7b1e2b;    /* texte principal sur papier */
-  --color-wax: #9d1c25;         /* cachet de cire, boutons */
-  --color-ink: #3b1015;         /* texte très foncé */
+  --color-paper: #f4efe4;
+  --color-burgundy: #7b1e2b;
+  --color-wax: #9d1c25;
+  --color-ink: #3b1015;
 
   --font-display: "Bodoni Moda", Georgia, serif;
   --font-script: "Pinyon Script", cursive;
@@ -32,10 +27,6 @@ body {
   @apply bg-forest font-sans text-burgundy antialiased;
 }
 
-/*
- * Fond vert à losanges, très discret : losanges à peine plus clairs que
- * le fond + dégradé sombre au centre pour garder le texte lisible.
- */
 .bg-argyle {
   background-color: var(--color-forest);
   background-image:
@@ -45,12 +36,10 @@ body {
   background-attachment: fixed;
 }
 
-/* Papier crème uni (la texture rendait le texte difficile à lire) */
 .bg-paper-texture {
   background-color: var(--color-paper);
 }
 
-/* Rayures de carte postale (bordure) */
 .stripes {
   background-image: repeating-linear-gradient(
     90deg,
@@ -59,22 +48,16 @@ body {
   );
 }
 
-/* Rayures verticales bordeaux (carte « Happy New Year ») */
 .stripes-v {
   background: repeating-linear-gradient(90deg, var(--color-wax) 0 8px, #b8414a 8px 16px);
 }
 
-/* Losanges vert sauge (carte « Merry Christmas ») */
 .argyle-sage {
   background-color: #6f8c6b;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='36'%3E%3Cpath d='M14 0 28 18 14 36 0 18Z' fill='%23a9c2a4'/%3E%3C/svg%3E");
   background-size: 28px 36px;
 }
 
-/*
- * Bord dentelé façon timbre : des petits trous dessinés dans le padding.
- * L'enfant direct porte son propre fond, donc le centre reste plein et lisible.
- */
 .stamp-edge {
   padding: 4px;
   background: radial-gradient(circle at 4px 4px, transparent 2.2px, var(--color-paper) 2.6px) -4px -4px / 8px 8px;

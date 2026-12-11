@@ -5,11 +5,6 @@ const STEPS = [
   { numeral: 'II', label: 'le tirage' },
 ]
 
-/**
- * Barre de navigation, identique sur tous les écrans et fondue dans le fond.
- * `step` : 0 = accueil (pas d'étapes), 1 = la liste, 2 = le tirage.
- * L'étape en cours est un petit timbre penché, les autres sont en pointillés.
- */
 export default function Header({ step, onHome }) {
   return (
     <header className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5 text-bow md:px-8">

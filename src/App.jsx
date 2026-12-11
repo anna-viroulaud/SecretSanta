@@ -7,20 +7,14 @@ import Landing from './screens/Landing'
 import Setup from './screens/Setup'
 import Draw from './screens/Draw'
 
-// Numéro d'étape affiché dans la barre de navigation
 const STEPS = { home: 0, setup: 1, draw: 2 }
 
-// Transition commune entre les écrans
 const pageTransition = {
   initial: { opacity: 0, y: 24 },
   animate: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } },
   exit: { opacity: 0, y: -24, transition: { duration: 0.25 } },
 }
 
-/**
- * Composant racine : garde l'état global (écran courant, participants,
- * tirage, cartes déjà vues), sauvegardé dans le localStorage.
- */
 export default function App() {
   const [screen, setScreen] = useLocalStorage('ss-screen', 'home')
   const [participants, setParticipants] = useLocalStorage('ss-participants', [])
@@ -39,12 +33,10 @@ export default function App() {
     setScreen('setup')
   }
 
-  // Remonte en haut de page à chaque changement d'écran
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [screen])
 
-  // Sécurité : si le tirage a disparu, on revient à la saisie
   const current = screen === 'draw' && !pairs ? 'setup' : screen
 
   return (

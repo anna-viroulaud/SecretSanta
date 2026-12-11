@@ -3,22 +3,15 @@ import HeroTag from '../components/HeroTag'
 import HowTo from '../components/HowTo'
 import Button from '../components/ui/Button'
 
-// Les éléments du hero apparaissent l’un après l’autre
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } } }
 const item = {
   hidden: { opacity: 0, y: 28 },
   show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 110, damping: 18 } },
 }
 
-/**
- * Écran 1 : accueil.
- * - Hero : titre + illustration de cartes postales (2 colonnes sur ordinateur)
- * - « Comment ça marche » : 3 cartes postales (empilées sur mobile, en ligne sur ordinateur)
- */
 export default function Landing({ onStart }) {
   return (
     <div className="text-bow">
-      {/* ---------- Hero ---------- */}
       <main className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pt-4 pb-16 md:px-8 lg:min-h-[calc(100svh-80px)] lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pb-10">
         <motion.div variants={container} initial="hidden" animate="show" className="text-center lg:text-left">
           <motion.h1

@@ -6,10 +6,6 @@ import BackLink from '../components/ui/BackLink'
 
 const MIN_PARTICIPANTS = 3
 
-/**
- * Écran 2 : saisie des participants.
- * Mobile : tout empilé. Ordinateur : intro + conseil à gauche, formulaire à droite.
- */
 export default function Setup({ participants, setParticipants, onDraw, onBack }) {
   const missing = Math.max(0, MIN_PARTICIPANTS - participants.length)
   const canDraw = missing === 0
@@ -24,7 +20,6 @@ export default function Setup({ participants, setParticipants, onDraw, onBack })
 
   return (
     <main className="mx-auto grid max-w-6xl gap-8 px-4 py-8 md:px-8 md:py-12 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
-      {/* Colonne gauche : intro + conseil */}
       <section className="lg:sticky lg:top-8 lg:self-start">
         <BackLink onClick={onBack}>Retour à l’accueil</BackLink>
         <p className="pt-6 font-script text-3xl leading-none text-bow">Chapitre I</p>
@@ -38,7 +33,6 @@ export default function Setup({ participants, setParticipants, onDraw, onBack })
           magie opère.
         </p>
 
-        {/* Carte postale « conseil » */}
         <motion.div
           initial={{ rotate: 0, opacity: 0, y: 20 }}
           animate={{ rotate: -2, opacity: 1, y: 0 }}
@@ -56,7 +50,6 @@ export default function Setup({ participants, setParticipants, onDraw, onBack })
         </motion.div>
       </section>
 
-      {/* Colonne droite : formulaire + liste */}
       <section className="bg-paper-texture rounded-[28px] border border-burgundy/10 p-5 shadow-[0_24px_50px_rgb(59_16_21/0.14)] sm:p-8">
         <NameForm participants={participants} onAdd={add} />
 

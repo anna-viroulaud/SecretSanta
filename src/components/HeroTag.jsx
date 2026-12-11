@@ -1,15 +1,9 @@
 import { motion } from 'motion/react'
 import WaxSeal from './ui/WaxSeal'
 
-/**
- * Illustration d'accueil : une grande étiquette cadeau
- * suspendue à un ruban, qui se balance doucement. Derrière, trois cartes
- * postales en éventail comme une main de cartes.
- */
 export default function HeroTag() {
   return (
     <div className="relative mx-auto aspect-[1/1.1] w-full max-w-[330px] sm:max-w-[420px] lg:max-w-[480px]" aria-hidden>
-      {/* Cartes en éventail */}
       {[
         { rot: -22, x: '-30%', cls: 'argyle-sage' },
         { rot: 0, x: '0%', cls: 'bg-bow' },
@@ -26,7 +20,6 @@ export default function HeroTag() {
         </motion.div>
       ))}
 
-      {/* Ruban + étiquette : pivot en haut, balancement continu */}
       <motion.div
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -39,19 +32,16 @@ export default function HeroTag() {
           style={{ transformOrigin: '50% 0%' }}
           className="flex w-[62%] flex-col items-center"
         >
-          {/* Ruban */}
           <span className="h-[14%] min-h-10 w-[3px] rounded-full bg-wax" />
           <svg viewBox="0 0 60 30" className="-mt-1 w-[22%]">
             <path d="M30 15 C18 0 2 4 6 14 C9 22 22 20 30 15Z M30 15 C42 0 58 4 54 14 C51 22 38 20 30 15Z" fill="var(--color-wax)" />
             <circle cx="30" cy="15" r="4" fill="#7d141c" />
           </svg>
 
-          {/* Étiquette */}
           <div
             className="relative -mt-1 w-full bg-paper px-[9%] pt-[22%] pb-[12%] text-burgundy shadow-[0_24px_40px_rgb(0_0_0/0.35)]"
             style={{ clipPath: 'polygon(22% 0, 78% 0, 100% 14%, 100% 100%, 0 100%, 0 14%)' }}
           >
-            {/* œillet */}
             <span className="absolute top-[6%] left-1/2 size-[9%] -translate-x-1/2 rounded-full border-[3px] border-wax/70 bg-forest" />
 
             <p className="text-center text-[10px] font-bold tracking-[0.25em] text-sage uppercase">Gift tag · 2026</p>
@@ -68,7 +58,6 @@ export default function HeroTag() {
             <p className="pt-[10%] text-center font-script text-[clamp(22px,6vw,32px)] leading-none">Ne pas ouvrir</p>
             <p className="text-center text-[9px] font-bold tracking-[0.2em] text-burgundy/70 uppercase">avant le 25</p>
 
-            {/* cachet centré sous le texte, sans rien recouvrir */}
             <div className="flex justify-center pt-[6%]">
               <WaxSeal letter="S" size={40} className="rotate-12" />
             </div>

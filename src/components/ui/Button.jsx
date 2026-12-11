@@ -1,7 +1,6 @@
 import { motion } from 'motion/react'
 import arrowIcon from '../../assets/arrow.svg'
 
-/** Gros bouton rose avec une flèche (action principale de l'accueil). */
 export default function Button({ onClick, children }) {
   return (
     <motion.button
