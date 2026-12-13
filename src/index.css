@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 @theme {
   --color-green: #2d3d2e;
@@ -19,29 +19,30 @@
   --font-sans: "DM Sans", system-ui, sans-serif;
 }
 
-html,
-body,
-#root {
-  min-height: 100%;
+@layer base {
+  #root {
+    min-height: 100dvh;
+  }
+
+  body {
+    @apply bg-green font-sans text-burgundy antialiased;
+  }
+
+  .font-display,
+  .font-script {
+    line-height: 1.1;
+  }
 }
 
-body {
-  @apply bg-green font-sans text-burgundy antialiased;
-}
 
-.font-display,
-.font-script {
-  line-height: 1.1;
-}
-
-.bg-argyle {
+@utility bg-argyle {
   background-color: var(--color-green);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='220'%3E%3Cpath d='M80 0 160 110 80 220 0 110Z' fill='%23324433'/%3E%3C/svg%3E");
   background-size: 160px 220px;
   background-attachment: fixed;
 }
 
-.stripes {
+@utility stripes {
   background-image: repeating-linear-gradient(
     90deg,
     var(--color-red) 0 10px,
@@ -49,21 +50,30 @@ body {
   );
 }
 
-.stripes-v {
-  background: repeating-linear-gradient(90deg, var(--color-red) 0 8px, var(--color-red-light) 8px 16px);
+@utility stripes-v {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-red) 0 8px,
+    var(--color-red-light) 8px 16px
+  );
 }
 
-.argyle-light {
+@utility argyle-light {
   background-color: var(--color-green-light);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='36'%3E%3Cpath d='M14 0 28 18 14 36 0 18Z' fill='%23a9c2a4'/%3E%3C/svg%3E");
   background-size: 28px 36px;
 }
 
-.wax-seal {
-  background: radial-gradient(circle at 35% 30%, var(--color-red-light), var(--color-red) 55%, var(--color-red-dark));
+@utility wax-seal {
+  background-image: radial-gradient(
+    circle at 35% 30%,
+    var(--color-red-light),
+    var(--color-red) 55%,
+    var(--color-red-dark)
+  );
 }
 
-.stamp-edge {
+@utility stamp-edge {
   padding: 4px;
   background-image: radial-gradient(circle at 4px 4px, transparent 2.2px, var(--color-cream) 2.6px);
   background-position: -4px -4px;

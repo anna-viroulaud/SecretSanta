@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'motion/react'
-import Button from './ui/Button'
-import Envelope from './ui/Envelope'
+import Button from '../../ui/Button'
+import Envelope from '../../ui/Envelope'
 
 export default function RevealOverlay({ giver, receiver, onDone }) {
   const [open, setOpen] = useState(false)

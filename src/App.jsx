@@ -1,11 +1,11 @@
 import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useLocalStorage } from './hooks/useLocalStorage'
-import { drawPairs } from './utils/draw'
-import Header from './components/Header'
-import Landing from './screens/Landing'
-import Setup from './screens/Setup'
-import Draw from './screens/Draw'
+import { drawPairs } from './lib/draw'
+import Header from './components/brand/Header'
+import HomePage from './pages/HomePage'
+import ParticipantsPage from './pages/ParticipantsPage'
+import DrawPage from './pages/DrawPage'
 
 const STEPS = { home: 0, setup: 1, draw: 2 }
 
@@ -44,9 +44,9 @@ export default function App() {
       <Header step={STEPS[current]} onHome={() => setScreen('home')} />
       <AnimatePresence mode="wait">
         <motion.div key={current} {...pageTransition}>
-          {current === 'home' && <Landing onStart={() => setScreen('setup')} />}
+          {current === 'home' && <HomePage onStart={() => setScreen('setup')} />}
           {current === 'setup' && (
-            <Setup
+            <ParticipantsPage
               participants={participants}
               setParticipants={setParticipants}
               onDraw={launchDraw}
@@ -54,7 +54,7 @@ export default function App() {
             />
           )}
           {current === 'draw' && (
-            <Draw
+            <DrawPage
               pairs={pairs}
               revealed={revealed}
               setRevealed={setRevealed}
