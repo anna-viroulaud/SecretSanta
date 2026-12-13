@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import EnvelopeCard from '../components/draw/EnvelopeCard'
-import RecapModal from '../components/draw/RecapModal'
-import RevealOverlay from '../components/draw/RevealOverlay'
-import BackLink from '../ui/BackLink'
+import EnvelopeCard from '../components/EnvelopeCard'
+import RecapModal from '../components/RecapModal'
+import RevealOverlay from '../components/RevealOverlay'
+import BackLink from '../components/ui/BackLink'
 
-export default function DrawPage({ pairs, revealed, setRevealed, onRestart, onRedraw }) {
+export default function Draw({ pairs, revealed, setRevealed, onRestart, onRedraw }) {
   const [current, setCurrent] = useState(null)
   const [showRecap, setShowRecap] = useState(false)
 

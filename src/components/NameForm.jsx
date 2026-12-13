@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'motion/react'
-import { getNameError } from '../../lib/getNameError'
+import { getNameError } from '../utils/getNameError'
 
 export default function NameForm({ participants, onAdd }) {
   const [name, setName] = useState('')

@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import WaxSeal from '../../ui/WaxSeal'
+import WaxSeal from './ui/WaxSeal'
 
 const CARDS = [
   { rotate: -22, x: -45, pattern: 'argyle-light' },

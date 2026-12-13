@@ -1,11 +1,11 @@
 import { motion } from 'motion/react'
-import NameForm from '../components/participants/NameForm'
-import ParticipantList from '../components/participants/ParticipantList'
-import BackLink from '../ui/BackLink'
+import NameForm from '../components/NameForm'
+import ParticipantList from '../components/ParticipantList'
+import BackLink from '../components/ui/BackLink'
 
 const MIN_PARTICIPANTS = 3
 
-export default function ParticipantsPage({ participants, setParticipants, onDraw, onBack }) {
+export default function Setup({ participants, setParticipants, onDraw, onBack }) {
   const missing = Math.max(0, MIN_PARTICIPANTS - participants.length)
   const canDraw = missing === 0
 

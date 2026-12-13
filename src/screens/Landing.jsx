@@ -1,9 +1,9 @@
 import { motion } from 'motion/react'
-import HeroTag from '../components/brand/HeroTag'
-import HowTo from '../components/brand/HowTo'
-import Button from '../ui/Button'
+import HeroTag from '../components/HeroTag'
+import HowTo from '../components/HowTo'
+import Button from '../components/ui/Button'
 
-export default function HomePage({ onStart }) {
+export default function Landing({ onStart }) {
   return (
     <div className="text-pink-light">
       <main className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-10 lg:min-h-screen lg:grid-cols-2">

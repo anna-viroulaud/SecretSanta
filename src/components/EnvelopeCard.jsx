@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import WaxSeal from '../../ui/WaxSeal'
+import WaxSeal from './ui/WaxSeal'
 
 export default function EnvelopeCard({ name, index, done, onOpen }) {
   return (
