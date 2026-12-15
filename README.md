@@ -1,5 +1,16 @@
 # Mini-Projet (6h) — Application Web « Secret Santa »
 
+**🎄 Démo en ligne : [anna-viroulaud.github.io/SecretSanta](https://anna-viroulaud.github.io/SecretSanta/)**
+
+Fait avec React, Vite, Tailwind CSS et Motion.
+
+Lancer le projet en local :
+
+```bash
+npm install
+npm run dev
+```
+
 ## 1. Contexte & Objectif
 
 À l'approche des fêtes de fin d'année, vous devez concevoir et développer une Single Page Application (SPA) ludique et interactive permettant d'organiser un **Secret Santa** (Père Noël Secret) entre amis ou collègues sur un seul appareil partagé (mode _Pass & Play_).
@@ -70,3 +81,7 @@ src/
 ├── hooks/            useLocalStorage (sauvegarde dans le navigateur)
 └── utils/            fonctions sans React (tirage, vérification du prénom)
 ```
+
+# Mise en ligne
+
+Le site est publié sur GitHub Pages par le fichier `.github/workflows/deploy.yml` : à chaque push sur la branche `SecretSanta`, le site est reconstruit (`npm run build`) et le dossier `dist` est mis en ligne.
