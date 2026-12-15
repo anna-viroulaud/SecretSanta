@@ -16,8 +16,7 @@ export default function Envelope({ open, initial, children }) {
       </motion.div>
 
       <div
-        className="absolute inset-0 z-20 rounded-md bg-pink"
-        style={{ clipPath: 'polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%)' }}
+        className="clip-envelope absolute inset-0 z-20 rounded-md bg-pink"
       >
         <p className="absolute right-6 bottom-5 font-script text-burgundy">Secret Santa Society</p>
       </div>
@@ -28,7 +27,7 @@ export default function Envelope({ open, initial, children }) {
         transition={{ duration: 0.6 }}
         className="absolute top-0 h-32 w-full origin-top"
       >
-        <div className="h-full bg-pink-dark" style={{ clipPath: 'polygon(0 0, 100% 0, 50% 100%)' }} />
+        <div className="clip-triangle h-full bg-pink-dark" />
         {!open && (
           <div className="absolute top-26 flex w-full justify-center">
             <WaxSeal letter={initial} />

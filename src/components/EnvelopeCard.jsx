@@ -15,10 +15,7 @@ export default function EnvelopeCard({ name, index, done, onOpen }) {
         aria-label={`Ouvrir l'enveloppe de ${name}`}
         className={`relative h-60 w-full overflow-hidden rounded-md bg-pink text-left shadow-xl ${done ? 'opacity-60' : ''}`}
       >
-        <div
-          className="absolute top-0 h-36 w-full bg-pink-dark"
-          style={{ clipPath: 'polygon(0 0, 100% 0, 50% 100%)' }}
-        />
+        <div className="clip-triangle absolute top-0 h-36 w-full bg-pink-dark" />
         <div className="absolute top-30 flex w-full justify-center">
           <WaxSeal letter={done ? '✓' : name[0].toUpperCase()} />
         </div>

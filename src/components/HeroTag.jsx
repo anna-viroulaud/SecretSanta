@@ -34,8 +34,7 @@ export default function HeroTag() {
         </svg>
 
         <div
-          className="flex w-full flex-col items-center gap-3 bg-cream p-5 text-burgundy"
-          style={{ clipPath: 'polygon(22% 0, 78% 0, 100% 14%, 100% 100%, 0 100%, 0 14%)' }}
+          className="clip-tag flex w-full flex-col items-center gap-3 bg-cream p-5 text-burgundy"
         >
           <div className="h-6 w-6 rounded-full border-2 border-red bg-green" />
           <p className="text-xs font-bold text-green-light uppercase">Gift tag · 2026</p>

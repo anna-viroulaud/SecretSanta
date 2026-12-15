@@ -3,6 +3,8 @@
 @theme {
   --color-green: #2d3d2e;
   --color-green-light: #557352;
+  --color-green-soft: #324433;
+  --color-green-pale: #a9c2a4;
   --color-pink-light: #f7cfd8;
   --color-pink: #e8919e;
   --color-pink-dark: #d97786;
@@ -12,6 +14,7 @@
   --color-red-light: #c43a40;
   --color-red-dark: #6a0f16;
   --color-brown: #3b1015;
+  --color-white: #ffffff;
 
   --font-display: "Bodoni Moda", Georgia, serif;
   --font-script: "Pinyon Script", cursive;
@@ -28,16 +31,21 @@
     @apply bg-green font-sans text-burgundy antialiased;
   }
 
-  .font-display,
-  .font-script {
-    line-height: 1.1;
-  }
+}
+
+.font-display,
+.font-script {
+  line-height: 1.1;
 }
 
 
 @utility bg-argyle {
   background-color: var(--color-green);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='220'%3E%3Cpath d='M80 0 160 110 80 220 0 110Z' fill='%23324433'/%3E%3C/svg%3E");
+  background-image:
+    linear-gradient(to bottom right, var(--color-green-soft) 25%, transparent 25%),
+    linear-gradient(to bottom left, var(--color-green-soft) 25%, transparent 25%),
+    linear-gradient(to top right, var(--color-green-soft) 25%, transparent 25%),
+    linear-gradient(to top left, var(--color-green-soft) 25%, transparent 25%);
   background-size: 160px 220px;
   background-attachment: fixed;
 }
@@ -60,7 +68,11 @@
 
 @utility argyle-light {
   background-color: var(--color-green-light);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='36'%3E%3Cpath d='M14 0 28 18 14 36 0 18Z' fill='%23a9c2a4'/%3E%3C/svg%3E");
+  background-image:
+    linear-gradient(to bottom right, var(--color-green-pale) 25%, transparent 25%),
+    linear-gradient(to bottom left, var(--color-green-pale) 25%, transparent 25%),
+    linear-gradient(to top right, var(--color-green-pale) 25%, transparent 25%),
+    linear-gradient(to top left, var(--color-green-pale) 25%, transparent 25%);
   background-size: 28px 36px;
 }
 
@@ -78,4 +90,16 @@
   background-image: radial-gradient(circle at 4px 4px, transparent 2.2px, var(--color-cream) 2.6px);
   background-position: -4px -4px;
   background-size: 8px 8px;
+}
+
+@utility clip-triangle {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+@utility clip-envelope {
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+}
+
+@utility clip-tag {
+  clip-path: polygon(22% 0, 78% 0, 100% 14%, 100% 100%, 0 100%, 0 14%);
 }
